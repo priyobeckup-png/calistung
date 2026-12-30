@@ -2,7 +2,7 @@ import React, { useMemo, useState } from 'react';
 import { RotateCcw, CheckCircle2, HelpCircle, ChevronDown, Star } from 'lucide-react';
 import { BRAND_ASSETS } from '../../constants/assets';
 import { DEMO_QUIZ_QUESTIONS } from '../../constants/demoData';
-import type { ModuleType } from '../../types';
+import type { ModuleType, QuizQuestion } from '../../types';
 import { evaluateAdaptiveResult } from '../../utils/adaptive';
 import { getModuleMeta, useApp } from '../../contexts/AppContext';
 import { AudioButton } from '../../components/audio/AudioButton';
@@ -10,55 +10,124 @@ import { AudioControlBar } from '../../components/audio/AudioControlBar';
 import { Mascot } from '../../components/mascot/Mascot';
 import { CountableIcon } from '../../components/learning/CountableIcon';
 
+const QUIZ_ROUND_SIZE = 5;
+
 const MODULE_TAB_STYLE: Record<ModuleType, string> = {
   membaca: 'toy-btn-blue',
   menulis: 'toy-btn-orange',
   berhitung: 'toy-btn-green',
 };
 
-function renderQuizVisual(questionId: string, fallbackCue?: string) {
-  if (questionId === 'q-count-1') {
-    return (
-      <div className="flex flex-wrap items-center justify-center gap-3">
-        {[0, 1, 2, 3].map((i) => (
-          <CountableIcon key={i} kind="apel" size={56} />
-        ))}
-      </div>
-    );
+function pickShuffledQuestions(pool: QuizQuestion[], count: number): QuizQuestion[] {
+  const copy = [...pool];
+  for (let i = copy.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [copy[i], copy[j]] = [copy[j], copy[i]];
   }
-  if (questionId === 'q-count-3') {
-    return (
-      <div className="flex flex-wrap items-center justify-center gap-3">
-        {[0, 1].map((i) => (
-          <CountableIcon key={`a-${i}`} kind="bintang" size={50} />
-        ))}
-        <span className="text-4xl font-extrabold text-[#15803D] px-1">+</span>
-        {[0, 1, 2].map((i) => (
-          <CountableIcon key={`b-${i}`} kind="bintang" size={50} />
-        ))}
-      </div>
-    );
+  return copy.slice(0, Math.min(count, copy.length));
+}
+
+function renderQuizVisual(questionId: string, fallbackCue?: string): React.ReactNode {
+  switch (questionId) {
+    case 'q-read-2':
+      return (
+        <div className="flex items-center justify-center gap-3">
+          <CountableIcon kind="buku" size={58} />
+          <span className="text-2xl sm:text-3xl font-extrabold text-[#1D4ED8] tracking-wide">bu + ku</span>
+        </div>
+      );
+    case 'q-read-4':
+      return <CountableIcon kind="ular" size={76} />;
+    case 'q-read-5':
+      return <CountableIcon kind="elang" size={76} />;
+    case 'q-read-6':
+      return (
+        <div className="flex items-center justify-center gap-3">
+          <CountableIcon kind="roti" size={58} />
+          <span className="text-2xl sm:text-3xl font-extrabold text-[#1D4ED8] tracking-wide">ro + ti</span>
+        </div>
+      );
+    case 'q-read-7':
+      return <CountableIcon kind="kucing" size={76} />;
+    case 'q-read-8':
+      return <CountableIcon kind="rumah" size={76} />;
+    case 'q-read-9':
+      return <CountableIcon kind="kelinci" size={74} />;
+    case 'q-read-10':
+      return (
+        <div className="flex items-center justify-center gap-3">
+          <CountableIcon kind="meja" size={60} />
+          <span className="text-2xl sm:text-3xl font-extrabold text-[#1D4ED8] tracking-wide">me + ja</span>
+        </div>
+      );
+    case 'q-count-1':
+      return (
+        <div className="flex flex-wrap items-center justify-center gap-3">
+          {[0, 1, 2, 3].map((i) => (
+            <CountableIcon key={i} kind="apel" size={52} />
+          ))}
+        </div>
+      );
+    case 'q-count-3':
+      return (
+        <div className="flex flex-wrap items-center justify-center gap-2.5">
+          {[0, 1].map((i) => (
+            <CountableIcon key={`a-${i}`} kind="bintang" size={46} />
+          ))}
+          <span className="text-3xl font-extrabold text-[#15803D] px-1">+</span>
+          {[0, 1, 2].map((i) => (
+            <CountableIcon key={`b-${i}`} kind="bintang" size={46} />
+          ))}
+        </div>
+      );
+    case 'q-count-4':
+      return (
+        <div className="flex flex-wrap items-center justify-center gap-2.5">
+          {[0, 1, 2, 3, 4, 5].map((i) => (
+            <CountableIcon key={i} kind="ikan" size={48} />
+          ))}
+        </div>
+      );
+    case 'q-count-7':
+      return (
+        <div className="flex flex-wrap items-center justify-center gap-2">
+          {[0, 1, 2].map((i) => (
+            <CountableIcon key={`a-${i}`} kind="jeruk" size={42} />
+          ))}
+          <span className="text-3xl font-extrabold text-[#15803D] px-1">+</span>
+          {[0, 1, 2, 3].map((i) => (
+            <CountableIcon key={`b-${i}`} kind="jeruk" size={42} />
+          ))}
+        </div>
+      );
+    case 'q-count-8':
+      return (
+        <div className="flex flex-wrap items-center justify-center gap-2.5">
+          {[0, 1, 2, 3, 4].map((idx) => (
+            <div key={idx} className={`relative ${idx >= 3 ? 'opacity-30' : ''}`}>
+              <CountableIcon kind="kue" size={48} />
+              {idx >= 3 && (
+                <span aria-hidden="true" className="absolute inset-0 flex items-center justify-center text-3xl font-extrabold text-[#DC2626]">
+                  ×
+                </span>
+              )}
+            </div>
+          ))}
+        </div>
+      );
+    case 'q-write-3':
+      return <CountableIcon kind="bola" size={68} />;
+    case 'q-write-7':
+      return <CountableIcon kind="topi" size={72} />;
+    default:
+      return fallbackCue ? <span className="text-3xl select-none">{fallbackCue}</span> : null;
   }
-  if (questionId === 'q-read-2') {
-    return (
-      <div className="flex items-center justify-center gap-3">
-        <CountableIcon kind="buku" size={58} />
-        <span className="text-2xl sm:text-3xl font-extrabold text-[#1D4ED8] tracking-wide">bu + ku</span>
-      </div>
-    );
-  }
-  if (questionId === 'q-write-3') {
-    return <CountableIcon kind="bola" size={66} />;
-  }
-  if (fallbackCue) {
-    return <span className="text-3xl select-none">{fallbackCue}</span>;
-  }
-  return null;
 }
 
 export const KuisPage: React.FC = () => {
   const { activeChild, quizHistory, addQuizResult, awardChildStars, updateChildProfile } = useApp();
   const [selectedModule, setSelectedModule] = useState<ModuleType>('membaca');
+  const [roundSeed, setRoundSeed] = useState(0);
   const [questionIdx, setQuestionIdx] = useState(0);
   const [correctCount, setCorrectCount] = useState(0);
   const [showHint, setShowHint] = useState(false);
@@ -66,15 +135,23 @@ export const KuisPage: React.FC = () => {
   const [showHistory, setShowHistory] = useState(false);
   const [doneOutcome, setDoneOutcome] = useState<ReturnType<typeof evaluateAdaptiveResult> | null>(null);
 
-  const questions = useMemo(
+  const modulePool = useMemo(
     () => DEMO_QUIZ_QUESTIONS.filter((q) => q.moduleType === selectedModule),
     [selectedModule]
   );
 
+  const questions = useMemo(
+    () => pickShuffledQuestions(modulePool, QUIZ_ROUND_SIZE),
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+    [modulePool, roundSeed]
+  );
+
   const currentQuestion = questions[questionIdx];
+  const visualNode = currentQuestion ? renderQuizVisual(currentQuestion.id, currentQuestion.visualCue) : null;
 
   const resetQuiz = (nextModule: ModuleType = selectedModule) => {
     setSelectedModule(nextModule);
+    setRoundSeed((s) => s + 1);
     setQuestionIdx(0);
     setCorrectCount(0);
     setShowHint(false);
@@ -138,7 +215,7 @@ export const KuisPage: React.FC = () => {
           <div className="space-y-1.5 text-center sm:text-left">
             <span className="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-white/95 border border-[#FACC15] text-xs font-extrabold text-[#A16207]">
               <Star className="w-3.5 h-3.5 fill-[#FACC15] text-[#CA8A04]" aria-hidden="true" />
-              {activeChild.displayName}
+              {activeChild.displayName} · Bank {DEMO_QUIZ_QUESTIONS.length} Soal
             </span>
             <h1 className="text-3xl sm:text-4xl font-extrabold text-[#1E293B] drop-shadow-[0_2px_0_rgba(255,255,255,0.95)]">
               Kuis Ceria
@@ -222,7 +299,7 @@ export const KuisPage: React.FC = () => {
                 className="toy-btn toy-btn-blue inline-flex items-center gap-2 min-h-[48px] px-6 rounded-full text-sm font-extrabold cursor-pointer"
               >
                 <RotateCcw className="w-4 h-4" />
-                <span>Main Lagi</span>
+                <span>Soal Acak Baru</span>
               </button>
             </div>
           </div>
@@ -246,11 +323,9 @@ export const KuisPage: React.FC = () => {
               {currentQuestion.prompt}
             </h2>
 
-            {(currentQuestion.visualCue ||
-              currentQuestion.id === 'q-read-2' ||
-              currentQuestion.id === 'q-write-3') && (
+            {visualNode && (
               <div className="toy-card bg-[#FFFDF7] border-[#FDE68A] border-b-[#D97706] py-5 px-4 flex justify-center">
-                {renderQuizVisual(currentQuestion.id, currentQuestion.visualCue)}
+                {visualNode}
               </div>
             )}
 
@@ -260,7 +335,7 @@ export const KuisPage: React.FC = () => {
                   key={opt}
                   type="button"
                   onClick={() => handleSelectOption(opt)}
-                  className="toy-btn toy-btn-white min-h-[66px] px-4 rounded-2xl text-xl font-extrabold cursor-pointer"
+                  className="toy-btn toy-btn-white min-h-[66px] px-4 rounded-2xl text-lg sm:text-xl font-extrabold cursor-pointer"
                 >
                   {opt}
                 </button>
