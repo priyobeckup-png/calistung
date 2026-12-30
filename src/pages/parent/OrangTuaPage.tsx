@@ -118,9 +118,9 @@ export const OrangTuaPage: React.FC = () => {
   };
 
   return (
-    <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8 py-6 sm:py-8 space-y-7">
+    <div className="mx-auto max-w-6xl px-3 sm:px-5 lg:px-8 py-4 lg:py-8 space-y-4 lg:space-y-7">
       {/* Header Banner */}
-      <section className="relative overflow-hidden toy-card border-[#60A5FA] border-b-[#1D4ED8] bg-[#EFF6FF] p-5 sm:p-7">
+      <section className="relative overflow-hidden toy-card border-[#60A5FA] border-b-[#1D4ED8] bg-[#EFF6FF] px-4 py-3 sm:p-5 lg:p-7">
         <img
           src={BRAND_ASSETS.bgPlayroom}
           alt=""
@@ -131,12 +131,12 @@ export const OrangTuaPage: React.FC = () => {
           aria-hidden="true"
           className="absolute inset-0 bg-gradient-to-r from-white/75 via-white/50 to-transparent pointer-events-none"
         />
-        <div className="relative flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-          <div className="space-y-1">
-            <p className="text-xs font-extrabold text-[#1D4ED8] uppercase tracking-wide">
+        <div className="relative flex flex-row items-center justify-between gap-3">
+          <div className="space-y-0.5 lg:space-y-1 min-w-0">
+            <p className="text-[10px] lg:text-xs font-extrabold text-[#1D4ED8] uppercase tracking-wide">
               Area Orang Tua &amp; Guru
             </p>
-            <h1 className="text-3xl sm:text-4xl font-extrabold text-[#1E293B]">
+            <h1 className="text-lg sm:text-2xl lg:text-4xl font-extrabold text-[#1E293B] leading-tight">
               Perkembangan Belajar
             </h1>
           </div>
@@ -144,36 +144,37 @@ export const OrangTuaPage: React.FC = () => {
           <button
             type="button"
             onClick={() => setShowAddForm((prev) => !prev)}
-            className="toy-btn toy-btn-blue inline-flex items-center justify-center gap-2 min-h-[48px] px-6 rounded-full text-sm font-extrabold cursor-pointer whitespace-nowrap shrink-0"
+            className="toy-btn toy-btn-blue inline-flex items-center justify-center gap-1.5 min-h-[38px] lg:min-h-[48px] px-3.5 lg:px-6 rounded-full text-xs lg:text-sm font-extrabold cursor-pointer whitespace-nowrap shrink-0"
           >
-            <Plus className="w-4 h-4" aria-hidden="true" />
-            <span>Tambah Profil</span>
+            <Plus className="w-3.5 h-3.5 lg:w-4 lg:h-4" aria-hidden="true" />
+            <span className="hidden sm:inline">Tambah Profil</span>
+            <span className="sm:hidden">Profil</span>
           </button>
         </div>
       </section>
 
       {/* Cloud Sync / Account Card */}
       {cloudSyncEnabled && user ? (
-        <section className="toy-card bg-[#EFF6FF] border-[#93C5FD] border-b-[#2563EB] p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-          <div className="flex items-start gap-3 min-w-0">
-            <div className="w-10 h-10 rounded-2xl bg-white border border-[#93C5FD] flex items-center justify-center shrink-0">
-              <Cloud className="w-5 h-5 text-[#1D4ED8]" aria-hidden="true" />
+        <section className="toy-card bg-[#EFF6FF] border-[#93C5FD] border-b-[#2563EB] p-3.5 lg:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3 lg:gap-4">
+          <div className="flex items-start gap-2.5 lg:gap-3 min-w-0">
+            <div className="w-8 h-8 lg:w-10 lg:h-10 rounded-xl lg:rounded-2xl bg-white border border-[#93C5FD] flex items-center justify-center shrink-0">
+              <Cloud className="w-4 h-4 lg:w-5 lg:h-5 text-[#1D4ED8]" aria-hidden="true" />
             </div>
             <div className="min-w-0 space-y-0.5">
-              <p className="text-sm font-extrabold text-[#1E3A8A] truncate">
+              <p className="text-xs lg:text-sm font-extrabold text-[#1E3A8A] truncate">
                 Firebase Cloud Aktif · {userProfile?.displayName || user.displayName || 'Orang Tua'}
               </p>
-              <p className="text-xs font-semibold text-[#1D4ED8] break-all">
+              <p className="text-[11px] lg:text-xs font-semibold text-[#1D4ED8] break-all">
                 {user.email} · {cloudChildrenCount} profil tersimpan
               </p>
             </div>
           </div>
-          <div className="flex flex-wrap items-center gap-2 shrink-0">
+          <div className="flex flex-wrap items-center gap-1.5 lg:gap-2 shrink-0">
             <button
               type="button"
               onClick={() => void refreshCloudData()}
               disabled={cloudLoading}
-              className="toy-btn toy-btn-white inline-flex items-center gap-1.5 min-h-[40px] px-4 rounded-full text-xs font-extrabold text-[#1D4ED8] cursor-pointer disabled:opacity-60"
+              className="toy-btn toy-btn-white inline-flex items-center gap-1.5 min-h-[34px] lg:min-h-[40px] px-3 lg:px-4 rounded-full text-[11px] lg:text-xs font-extrabold text-[#1D4ED8] cursor-pointer disabled:opacity-60"
             >
               <RefreshCw className={`w-3.5 h-3.5 ${cloudLoading ? 'animate-spin' : ''}`} aria-hidden="true" />
               <span>Muat Ulang</span>
@@ -181,7 +182,7 @@ export const OrangTuaPage: React.FC = () => {
             <button
               type="button"
               onClick={() => void signOutUser()}
-              className="toy-btn toy-btn-white inline-flex items-center gap-1.5 min-h-[40px] px-4 rounded-full text-xs font-extrabold cursor-pointer"
+              className="toy-btn toy-btn-white inline-flex items-center gap-1.5 min-h-[34px] lg:min-h-[40px] px-3 lg:px-4 rounded-full text-[11px] lg:text-xs font-extrabold cursor-pointer"
             >
               <LogOut className="w-3.5 h-3.5" aria-hidden="true" />
               <span>Keluar</span>
@@ -189,21 +190,21 @@ export const OrangTuaPage: React.FC = () => {
           </div>
         </section>
       ) : (
-        <section className="toy-card bg-[#FFFDF7] border-[#FDE68A] border-b-[#D97706] p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-          <div className="flex items-start gap-3">
-            <div className="w-10 h-10 rounded-2xl bg-white border border-[#FDE68A] flex items-center justify-center shrink-0">
-              <CloudOff className="w-5 h-5 text-[#B45309]" aria-hidden="true" />
+        <section className="toy-card bg-[#FFFDF7] border-[#FDE68A] border-b-[#D97706] p-3.5 lg:p-5 flex flex-row items-center justify-between gap-3">
+          <div className="flex items-center gap-2.5 lg:gap-3 min-w-0">
+            <div className="w-8 h-8 lg:w-10 lg:h-10 rounded-xl lg:rounded-2xl bg-white border border-[#FDE68A] flex items-center justify-center shrink-0">
+              <CloudOff className="w-4 h-4 lg:w-5 lg:h-5 text-[#B45309]" aria-hidden="true" />
             </div>
-            <div className="space-y-0.5">
-              <p className="text-sm font-extrabold text-[#1E293B]">Mode Lokal</p>
-              <p className="text-xs font-semibold text-[#475569]">
+            <div className="space-y-0.5 min-w-0">
+              <p className="text-xs lg:text-sm font-extrabold text-[#1E293B]">Mode Lokal</p>
+              <p className="text-[11px] lg:text-xs font-semibold text-[#475569] leading-snug">
                 Masuk Google untuk sinkronisasi cloud Firebase.
               </p>
             </div>
           </div>
           <Link
             to="/masuk"
-            className="toy-btn toy-btn-blue inline-flex items-center justify-center min-h-[44px] px-5 rounded-full text-sm font-extrabold whitespace-nowrap shrink-0"
+            className="toy-btn toy-btn-blue inline-flex items-center justify-center min-h-[36px] lg:min-h-[44px] px-3.5 lg:px-5 rounded-full text-xs lg:text-sm font-extrabold whitespace-nowrap shrink-0"
           >
             Masuk Google
           </Link>
@@ -328,7 +329,7 @@ export const OrangTuaPage: React.FC = () => {
       )}
 
       {/* Child Profile Switcher */}
-      <section className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+      <section className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 lg:gap-5">
         {childrenList.map((child) => {
           const isSelected = child.id === activeChild.id;
           const isEditing = editingChildId === child.id;
@@ -337,15 +338,15 @@ export const OrangTuaPage: React.FC = () => {
           return (
             <div
               key={child.id}
-              className={`toy-card p-5 transition-transform duration-150 ${
+              className={`toy-card p-3.5 lg:p-5 transition-transform duration-150 ${
                 isSelected
                   ? 'bg-[#EFF6FF] border-[#60A5FA] border-b-[#1D4ED8]'
                   : 'bg-white border-[#CBD5E1] border-b-[#94A3B8]'
               }`}
             >
-              <div className="flex items-center gap-3.5">
+              <div className="flex items-center gap-3 lg:gap-3.5">
                 <div
-                  className="w-14 h-14 rounded-full border-4 border-white shadow-md flex items-center justify-center text-white font-extrabold text-2xl shrink-0"
+                  className="w-11 h-11 lg:w-14 lg:h-14 rounded-full border-[3px] lg:border-4 border-white shadow-md flex items-center justify-center text-white font-extrabold text-lg lg:text-2xl shrink-0"
                   style={{ backgroundColor: child.avatarColor }}
                 >
                   {child.avatarInitial}
@@ -370,33 +371,33 @@ export const OrangTuaPage: React.FC = () => {
                       </button>
                     </div>
                   ) : (
-                    <h2 className="text-lg font-extrabold text-[#1E293B] truncate">{child.displayName}</h2>
+                    <h2 className="text-base lg:text-lg font-extrabold text-[#1E293B] truncate">{child.displayName}</h2>
                   )}
-                  <div className="mt-1 flex flex-wrap items-center gap-2 text-xs font-bold text-[#475569] tabular-nums">
+                  <div className="mt-0.5 lg:mt-1 flex flex-wrap items-center gap-2 text-[11px] lg:text-xs font-bold text-[#475569] tabular-nums">
                     <span>~{calculateAgeFromBirthYear(child.birthYear)} th</span>
                     <span className="inline-flex items-center gap-0.5 text-[#A16207]">
-                      <Star className="w-3.5 h-3.5 fill-[#FACC15] text-[#CA8A04]" aria-hidden="true" />
+                      <Star className="w-3 h-3 lg:w-3.5 lg:h-3.5 fill-[#FACC15] text-[#CA8A04]" aria-hidden="true" />
                       {child.stars}
                     </span>
                     <span className="inline-flex items-center gap-0.5">
-                      <Clock className="w-3.5 h-3.5" aria-hidden="true" />
+                      <Clock className="w-3 h-3 lg:w-3.5 lg:h-3.5" aria-hidden="true" />
                       {child.totalMinutes}m
                     </span>
                   </div>
                 </div>
               </div>
 
-              <div className="mt-4 pt-3 border-t-2 border-white/75 flex items-center justify-between gap-2">
+              <div className="mt-3 lg:mt-4 pt-2.5 lg:pt-3 border-t-2 border-white/75 flex items-center justify-between gap-2">
                 <button
                   type="button"
                   onClick={() => setActiveChildId(child.id)}
-                  className={`text-xs font-extrabold cursor-pointer ${
+                  className={`text-[11px] lg:text-xs font-extrabold cursor-pointer ${
                     isSelected ? 'text-[#1D4ED8]' : 'text-[#475569] hover:text-[#1D4ED8]'
                   }`}
                 >
                   {isSelected ? 'Aktif Dipantau' : 'Pilih Profil'}
                 </button>
-                <div className="flex items-center gap-3">
+                <div className="flex items-center gap-2.5 lg:gap-3">
                   <button
                     type="button"
                     onClick={() => {
@@ -404,7 +405,7 @@ export const OrangTuaPage: React.FC = () => {
                       setEditName(child.displayName);
                     }}
                     aria-label={`Ubah nama ${child.displayName}`}
-                    className="inline-flex items-center gap-1 text-xs font-extrabold text-[#64748B] hover:text-[#1E293B] cursor-pointer"
+                    className="inline-flex items-center gap-1 text-[11px] lg:text-xs font-extrabold text-[#64748B] hover:text-[#1E293B] cursor-pointer"
                   >
                     <Pencil className="w-3.5 h-3.5" aria-hidden="true" />
                     <span>Edit</span>
@@ -423,7 +424,7 @@ export const OrangTuaPage: React.FC = () => {
               </div>
 
               {isConfirmDelete && (
-                <div className="mt-3 pt-3 border-t border-[#FECACA] flex items-center justify-between gap-2 text-xs">
+                <div className="mt-2.5 pt-2.5 border-t border-[#FECACA] flex items-center justify-between gap-2 text-xs">
                   <span className="font-extrabold text-[#991B1B]">Hapus {child.displayName}?</span>
                   <div className="flex items-center gap-2">
                     <button
@@ -449,37 +450,37 @@ export const OrangTuaPage: React.FC = () => {
       </section>
 
       {/* Independent Module Levels */}
-      <section className="space-y-4">
+      <section className="space-y-3 lg:space-y-4">
         <div className="flex items-center justify-between gap-3">
-          <h2 className="text-xl font-extrabold text-[#1E293B]">
+          <h2 className="text-base sm:text-lg lg:text-xl font-extrabold text-[#1E293B]">
             Level {activeChild.displayName}
           </h2>
-          <Link to="/belajar" className="inline-flex items-center gap-1 text-sm font-extrabold text-[#1D4ED8] hover:underline">
+          <Link to="/belajar" className="inline-flex items-center gap-1 text-xs lg:text-sm font-extrabold text-[#1D4ED8] hover:underline">
             <span>Ruang Anak</span>
-            <ArrowRight className="w-4 h-4" />
+            <ArrowRight className="w-3.5 h-3.5 lg:w-4 lg:h-4" />
           </Link>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
+        <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 lg:gap-5">
           {(['membaca', 'menulis', 'berhitung'] as ModuleType[]).map((mod) => {
             const meta = getModuleMeta(mod);
             const lvl = activeChild.levels[mod];
             const st = LEVEL_CARD_STYLE[mod];
             return (
-              <div key={mod} className={`toy-card ${st.card} p-5 space-y-3`}>
+              <div key={mod} className={`toy-card ${st.card} p-3.5 lg:p-5 space-y-2 lg:space-y-3`}>
                 <div className="flex items-center justify-between">
-                  <h3 className={`text-lg font-extrabold ${st.text}`}>{meta.label}</h3>
-                  <span className="px-3 py-0.5 rounded-full bg-white text-xs font-extrabold text-[#1E293B] tabular-nums shadow-sm">
+                  <h3 className={`text-base lg:text-lg font-extrabold ${st.text}`}>{meta.label}</h3>
+                  <span className="px-2.5 py-0.5 rounded-full bg-white text-[11px] lg:text-xs font-extrabold text-[#1E293B] tabular-nums shadow-sm">
                     Lv {lvl} / 5
                   </span>
                 </div>
-                <div className="w-full h-3.5 rounded-full bg-white/90 overflow-hidden border border-white shadow-inner">
+                <div className="w-full h-2.5 lg:h-3.5 rounded-full bg-white/90 overflow-hidden border border-white shadow-inner">
                   <div
                     className="h-full rounded-full transition-all duration-300"
                     style={{ width: `${(lvl / 5) * 100}%`, backgroundColor: st.bar }}
                   />
                 </div>
-                <p className="text-xs font-semibold text-[#475569] leading-relaxed">
+                <p className="text-[11px] lg:text-xs font-semibold text-[#475569] leading-relaxed">
                   {LEVEL_LABELS[lvl]?.summary}
                 </p>
               </div>
@@ -489,22 +490,22 @@ export const OrangTuaPage: React.FC = () => {
       </section>
 
       {/* Audio Settings & Activity Log */}
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-7">
-        <section className="lg:col-span-7 space-y-4">
-          <h2 className="text-xl font-extrabold text-[#1E293B]">Aktivitas Terakhir</h2>
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 lg:gap-7">
+        <section className="lg:col-span-7 space-y-3 lg:space-y-4">
+          <h2 className="text-base sm:text-lg lg:text-xl font-extrabold text-[#1E293B]">Aktivitas Terakhir</h2>
           <div className="toy-card bg-white border-[#CBD5E1] border-b-[#94A3B8] divide-y divide-[#F1F5F9]">
             {childLogs.length === 0 ? (
-              <p className="p-6 text-sm font-semibold text-[#64748B]">Belum ada aktivitas tercatat.</p>
+              <p className="p-4 lg:p-6 text-xs lg:text-sm font-semibold text-[#64748B]">Belum ada aktivitas tercatat.</p>
             ) : (
               childLogs.slice(0, 6).map((log) => (
-                <div key={log.id} className="p-4 flex items-center justify-between gap-3 text-sm">
-                  <div>
-                    <p className="font-extrabold text-[#1E293B]">{log.activityTitle}</p>
-                    <p className="text-xs font-semibold text-[#64748B] tabular-nums">
+                <div key={log.id} className="p-3 lg:p-4 flex items-center justify-between gap-2.5 text-xs lg:text-sm">
+                  <div className="min-w-0">
+                    <p className="font-extrabold text-[#1E293B] truncate">{log.activityTitle}</p>
+                    <p className="text-[11px] lg:text-xs font-semibold text-[#64748B] tabular-nums">
                       {getModuleMeta(log.moduleType).label} · {log.minutesSpent} mnt · {log.timestamp}
                     </p>
                   </div>
-                  <span className="px-2.5 py-0.5 rounded-full bg-[#DCFCE7] text-xs font-extrabold text-[#15803D] shrink-0">
+                  <span className="px-2 py-0.5 rounded-full bg-[#DCFCE7] text-[10px] lg:text-xs font-extrabold text-[#15803D] shrink-0">
                     {log.resultLabel}
                   </span>
                 </div>
@@ -513,21 +514,21 @@ export const OrangTuaPage: React.FC = () => {
           </div>
 
           {childQuizzes.length > 0 && (
-            <div className="toy-card bg-[#FEF9C3] border-[#FACC15] border-b-[#CA8A04] p-5 space-y-1.5">
-              <h3 className="text-sm font-extrabold text-[#713F12]">Rekomendasi Terbaru</h3>
-              <p className="text-sm font-semibold text-[#422006] leading-relaxed">{childQuizzes[0].reason}</p>
+            <div className="toy-card bg-[#FEF9C3] border-[#FACC15] border-b-[#CA8A04] p-3.5 lg:p-5 space-y-1">
+              <h3 className="text-xs lg:text-sm font-extrabold text-[#713F12]">Rekomendasi Terbaru</h3>
+              <p className="text-xs lg:text-sm font-semibold text-[#422006] leading-relaxed">{childQuizzes[0].reason}</p>
             </div>
           )}
         </section>
 
-        <section className="lg:col-span-5 space-y-5">
+        <section className="lg:col-span-5 space-y-3.5 lg:space-y-5">
           {/* Audio Control Card */}
-          <div className="toy-card bg-white border-[#93C5FD] border-b-[#2563EB] p-5 space-y-4">
-            <h2 className="text-lg font-extrabold text-[#1E293B]">Audio Indonesia</h2>
+          <div className="toy-card bg-white border-[#93C5FD] border-b-[#2563EB] p-3.5 lg:p-5 space-y-3 lg:space-y-4">
+            <h2 className="text-base lg:text-lg font-extrabold text-[#1E293B]">Audio Indonesia</h2>
             <button
               type="button"
               onClick={() => setAudioSettings({ enabled: !audioSettings.enabled })}
-              className={`toy-btn w-full inline-flex items-center justify-center gap-2 min-h-[46px] rounded-full text-sm font-extrabold cursor-pointer ${
+              className={`toy-btn w-full inline-flex items-center justify-center gap-2 min-h-[38px] lg:min-h-[46px] rounded-full text-xs lg:text-sm font-extrabold cursor-pointer ${
                 audioSettings.enabled ? 'toy-btn-blue' : 'toy-btn-white'
               }`}
             >

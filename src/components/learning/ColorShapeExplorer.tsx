@@ -66,13 +66,17 @@ const SHAPE_QUIZ_ROUNDS: { targetId: string; optionIds: string[] }[] = [
   { targetId: 'persegi-panjang', optionIds: ['persegi-panjang', 'belah-ketupat', 'lingkaran'] },
 ];
 
-const ShapeGraphic: React.FC<{ shape: ShapeItem; size?: number }> = ({ shape, size = 84 }) => (
+const ShapeGraphic: React.FC<{ shape: ShapeItem; size?: number; className?: string }> = ({
+  shape,
+  size = 84,
+  className = '',
+}) => (
   <svg
     width={size}
     height={size}
     viewBox="0 0 100 100"
     aria-hidden="true"
-    className="shrink-0 drop-shadow-[0_3px_0_rgba(15,23,42,0.12)]"
+    className={`shrink-0 drop-shadow-[0_3px_0_rgba(15,23,42,0.12)] ${className}`}
   >
     {shape.id === 'lingkaran' && (
       <>
@@ -196,19 +200,19 @@ export const ColorShapeExplorer: React.FC<ColorShapeExplorerProps> = ({
     const targetColor = COLORS.find((c) => c.id === round.targetId)!;
 
     return (
-      <div className="space-y-6">
-        <div className="flex flex-wrap items-center justify-between gap-3">
-          <h2 className="text-xl font-extrabold text-[#1E293B]">
+      <div className="space-y-4 lg:space-y-6">
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <h2 className="text-base sm:text-lg lg:text-xl font-extrabold text-[#1E293B]">
             {subMode === 'kenal' ? 'Kenal 10 Warna' : 'Tebak Warna'}
           </h2>
-          <div className="flex items-center gap-2" role="group" aria-label="Pilih mode warna">
+          <div className="flex items-center gap-1.5 lg:gap-2" role="group" aria-label="Pilih mode warna">
             <button
               type="button"
               onClick={() => {
                 setSubMode('kenal');
                 setFeedback('idle');
               }}
-              className={`toy-btn min-h-[44px] px-4 rounded-full text-xs sm:text-sm font-extrabold cursor-pointer ${
+              className={`toy-btn min-h-[36px] lg:min-h-[44px] px-3 lg:px-4 rounded-full text-xs lg:text-sm font-extrabold cursor-pointer ${
                 subMode === 'kenal' ? 'toy-btn-blue' : 'toy-btn-white text-[#1E293B]'
               }`}
             >
@@ -220,7 +224,7 @@ export const ColorShapeExplorer: React.FC<ColorShapeExplorerProps> = ({
                 setSubMode('tebak');
                 setFeedback('idle');
               }}
-              className={`toy-btn min-h-[44px] px-4 rounded-full text-xs sm:text-sm font-extrabold cursor-pointer ${
+              className={`toy-btn min-h-[36px] lg:min-h-[44px] px-3 lg:px-4 rounded-full text-xs lg:text-sm font-extrabold cursor-pointer ${
                 subMode === 'tebak' ? 'toy-btn-orange' : 'toy-btn-white text-[#1E293B]'
               }`}
             >
@@ -232,7 +236,7 @@ export const ColorShapeExplorer: React.FC<ColorShapeExplorerProps> = ({
         {subMode === 'kenal' ? (
           <>
             <div
-              className="toy-card p-6 sm:p-7 flex flex-col sm:flex-row items-center justify-center gap-6"
+              className="toy-card p-3.5 sm:p-5 lg:p-7 flex flex-row items-center justify-center gap-4 lg:gap-6"
               style={{
                 backgroundColor: selectedColor.badgeBg,
                 borderColor: selectedColor.borderHex,
@@ -241,22 +245,22 @@ export const ColorShapeExplorer: React.FC<ColorShapeExplorerProps> = ({
             >
               <div
                 aria-hidden="true"
-                className="w-28 h-28 sm:w-32 sm:h-32 rounded-3xl border-4 border-b-[8px] flex items-center justify-center shadow-sm"
+                className="w-20 h-20 sm:w-24 sm:h-24 lg:w-32 lg:h-32 rounded-2xl lg:rounded-3xl border-[3px] lg:border-4 border-b-[5px] lg:border-b-[8px] flex items-center justify-center shadow-sm shrink-0"
                 style={{
                   backgroundColor: selectedColor.hex,
                   borderColor: selectedColor.borderHex,
                 }}
               >
-                <span className="text-base font-extrabold text-center px-2" style={{ color: selectedColor.textOnSwatch }}>
+                <span className="text-xs sm:text-sm lg:text-base font-extrabold text-center px-1.5" style={{ color: selectedColor.textOnSwatch }}>
                   {selectedColor.name}
                 </span>
               </div>
-              <div className="flex flex-col items-center sm:items-start gap-2.5 text-center sm:text-left">
-                <div className="flex items-center gap-3">
-                  <CountableIcon kind={selectedColor.exampleIcon} size={58} />
+              <div className="flex flex-col items-start gap-1.5 lg:gap-2.5 text-left min-w-0">
+                <div className="flex items-center gap-2 lg:gap-3">
+                  <CountableIcon kind={selectedColor.exampleIcon} size={58} className="w-10 h-10 sm:w-12 sm:h-12 lg:w-[58px] lg:h-[58px]" />
                   <div>
-                    <p className="text-2xl sm:text-3xl font-extrabold text-[#0F172A]">{selectedColor.name}</p>
-                    <p className="text-sm font-bold text-[#475569]">{selectedColor.exampleWord}</p>
+                    <p className="text-xl sm:text-2xl lg:text-3xl font-extrabold text-[#0F172A] leading-tight">{selectedColor.name}</p>
+                    <p className="text-xs lg:text-sm font-bold text-[#475569]">{selectedColor.exampleWord}</p>
                   </div>
                 </div>
                 <AudioButton
@@ -266,7 +270,7 @@ export const ColorShapeExplorer: React.FC<ColorShapeExplorerProps> = ({
               </div>
             </div>
 
-            <div className="grid grid-cols-2 sm:grid-cols-5 gap-3">
+            <div className="grid grid-cols-2 sm:grid-cols-5 gap-2 lg:gap-3">
               {COLORS.map((color) => {
                 const isSelected = selectedColor.id === color.id;
                 return (
@@ -277,8 +281,8 @@ export const ColorShapeExplorer: React.FC<ColorShapeExplorerProps> = ({
                       setSelectedColor(color);
                       onSpeak(`${color.name}. ${color.exampleWord}`);
                     }}
-                    className={`toy-btn rounded-2xl p-3 min-h-[96px] flex flex-col items-center justify-center gap-2 cursor-pointer transition-transform ${
-                      isSelected ? 'ring-4 ring-[#FACC15] -translate-y-0.5' : ''
+                    className={`toy-btn rounded-xl lg:rounded-2xl p-2 lg:p-3 min-h-[62px] sm:min-h-[72px] lg:min-h-[96px] flex flex-col items-center justify-center gap-1 cursor-pointer transition-transform ${
+                      isSelected ? 'ring-3 lg:ring-4 ring-[#FACC15] -translate-y-0.5' : ''
                     }`}
                     style={{
                       backgroundColor: color.hex,
@@ -287,7 +291,7 @@ export const ColorShapeExplorer: React.FC<ColorShapeExplorerProps> = ({
                       color: color.textOnSwatch,
                     }}
                   >
-                    <span className="text-sm font-extrabold">{color.name}</span>
+                    <span className="text-xs lg:text-sm font-extrabold">{color.name}</span>
                   </button>
                 );
               })}
@@ -297,26 +301,26 @@ export const ColorShapeExplorer: React.FC<ColorShapeExplorerProps> = ({
               <button
                 type="button"
                 onClick={() => onComplete(`Kenal Warna ${selectedColor.name}`)}
-                className="toy-btn toy-btn-green inline-flex items-center gap-2 min-h-[48px] px-6 rounded-full text-sm font-extrabold cursor-pointer"
+                className="toy-btn toy-btn-green inline-flex items-center gap-2 min-h-[42px] lg:min-h-[48px] px-5 lg:px-6 rounded-full text-xs lg:text-sm font-extrabold cursor-pointer"
               >
-                <CheckCircle2 className="w-5 h-5" /> Tandai Selesai (+2 Bintang)
+                <CheckCircle2 className="w-4 h-4 lg:w-5 lg:h-5" /> Tandai Selesai (+2 Bintang)
               </button>
             </div>
           </>
         ) : (
-          <div className="space-y-5">
-            <div className="flex flex-wrap items-center justify-between gap-3">
-              <span className="px-3 py-1 rounded-full bg-[#FFF7ED] border border-[#FDBA74] text-xs font-extrabold text-[#C2410C] tabular-nums">
+          <div className="space-y-3.5 lg:space-y-5">
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <span className="px-2.5 py-0.5 lg:px-3 lg:py-1 rounded-full bg-[#FFF7ED] border border-[#FDBA74] text-[11px] lg:text-xs font-extrabold text-[#C2410C] tabular-nums">
                 {quizIdx + 1} / {COLOR_QUIZ_ROUNDS.length} · Pilih yang Benar
               </span>
-              <div className="flex items-center gap-2">
+              <div className="flex items-center gap-1.5 lg:gap-2">
                 <button
                   type="button"
                   onClick={() => {
                     setQuizIdx(pickRandomNext(COLOR_QUIZ_ROUNDS.length, quizIdx));
                     setFeedback('idle');
                   }}
-                  className="toy-btn toy-btn-white inline-flex items-center gap-1.5 min-h-[44px] px-4 rounded-full text-xs font-extrabold cursor-pointer"
+                  className="toy-btn toy-btn-white inline-flex items-center gap-1.5 min-h-[36px] lg:min-h-[44px] px-3 lg:px-4 rounded-full text-[11px] lg:text-xs font-extrabold cursor-pointer"
                 >
                   <Shuffle className="w-3.5 h-3.5" aria-hidden="true" /> Acak
                 </button>
@@ -324,12 +328,12 @@ export const ColorShapeExplorer: React.FC<ColorShapeExplorerProps> = ({
               </div>
             </div>
 
-            <div className="toy-card bg-[#FFFDF7] border-[#FACC15] border-b-[#CA8A04] py-6 px-4 text-center space-y-2">
-              <p className="text-xs font-extrabold text-[#92400E]">Sentuh kotak warna</p>
-              <p className="text-3xl sm:text-4xl font-extrabold text-[#0F172A]">{targetColor.name}</p>
+            <div className="toy-card bg-[#FFFDF7] border-[#FACC15] border-b-[#CA8A04] py-4 lg:py-6 px-4 text-center space-y-1">
+              <p className="text-[11px] lg:text-xs font-extrabold text-[#92400E]">Sentuh kotak warna</p>
+              <p className="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-[#0F172A]">{targetColor.name}</p>
             </div>
 
-            <div className="grid grid-cols-3 gap-3 sm:gap-4">
+            <div className="grid grid-cols-3 gap-2 lg:gap-4">
               {round.optionIds.map((optId) => {
                 const c = COLORS.find((item) => item.id === optId)!;
                 return (
@@ -341,14 +345,14 @@ export const ColorShapeExplorer: React.FC<ColorShapeExplorerProps> = ({
                     onClick={() =>
                       handleQuizAnswer(c.id === targetColor.id, COLOR_QUIZ_ROUNDS.length, `Tebak Warna ${targetColor.name}`)
                     }
-                    className="toy-btn min-h-[108px] sm:min-h-[124px] rounded-3xl flex flex-col items-center justify-center gap-1.5 disabled:opacity-65 cursor-pointer"
+                    className="toy-btn min-h-[82px] sm:min-h-[96px] lg:min-h-[124px] rounded-2xl lg:rounded-3xl flex flex-col items-center justify-center gap-1.5 disabled:opacity-65 cursor-pointer"
                     style={{
                       backgroundColor: c.hex,
                       borderColor: c.borderHex,
                       borderBottomColor: c.borderHex,
                     }}
                   >
-                    <CountableIcon kind={c.exampleIcon} size={38} className="drop-shadow-sm" />
+                    <CountableIcon kind={c.exampleIcon} size={38} className="w-8 h-8 lg:w-[38px] lg:h-[38px] drop-shadow-sm" />
                   </button>
                 );
               })}
@@ -357,14 +361,14 @@ export const ColorShapeExplorer: React.FC<ColorShapeExplorerProps> = ({
         )}
 
         {feedback === 'correct' && (
-          <div role="status" className="toy-card bg-[#DCFCE7] border-[#4ADE80] border-b-[#15803D] px-5 py-3 flex items-center justify-center gap-2 text-base font-extrabold text-[#15803D]">
-            <CheckCircle2 className="w-5 h-5 shrink-0" />
+          <div role="status" className="toy-card bg-[#DCFCE7] border-[#4ADE80] border-b-[#15803D] px-4 py-2.5 lg:px-5 lg:py-3 flex items-center justify-center gap-2 text-sm lg:text-base font-extrabold text-[#15803D]">
+            <CheckCircle2 className="w-4 h-4 lg:w-5 lg:h-5 shrink-0" />
             Benar! Hebat sekali!
           </div>
         )}
         {feedback === 'retry' && (
-          <div role="status" className="toy-card bg-[#FFF7ED] border-[#FB923C] border-b-[#C2410C] px-5 py-3 flex items-center justify-center gap-2 text-base font-extrabold text-[#C2410C]">
-            <HelpCircle className="w-5 h-5 shrink-0" />
+          <div role="status" className="toy-card bg-[#FFF7ED] border-[#FB923C] border-b-[#C2410C] px-4 py-2.5 lg:px-5 lg:py-3 flex items-center justify-center gap-2 text-sm lg:text-base font-extrabold text-[#C2410C]">
+            <HelpCircle className="w-4 h-4 lg:w-5 lg:h-5 shrink-0" />
             Yuk coba pilih warna lain!
           </div>
         )}
@@ -376,19 +380,19 @@ export const ColorShapeExplorer: React.FC<ColorShapeExplorerProps> = ({
   const targetShape = SHAPES.find((s) => s.id === shapeRound.targetId)!;
 
   return (
-    <div className="space-y-6">
-      <div className="flex flex-wrap items-center justify-between gap-3">
-        <h2 className="text-xl font-extrabold text-[#1E293B]">
+    <div className="space-y-4 lg:space-y-6">
+      <div className="flex flex-wrap items-center justify-between gap-2">
+        <h2 className="text-base sm:text-lg lg:text-xl font-extrabold text-[#1E293B]">
           {subMode === 'kenal' ? 'Kenal 8 Bentuk' : 'Tebak Bentuk'}
         </h2>
-        <div className="flex items-center gap-2" role="group" aria-label="Pilih mode bentuk">
+        <div className="flex items-center gap-1.5 lg:gap-2" role="group" aria-label="Pilih mode bentuk">
           <button
             type="button"
             onClick={() => {
               setSubMode('kenal');
               setFeedback('idle');
             }}
-            className={`toy-btn min-h-[44px] px-4 rounded-full text-xs sm:text-sm font-extrabold cursor-pointer ${
+            className={`toy-btn min-h-[36px] lg:min-h-[44px] px-3 lg:px-4 rounded-full text-xs lg:text-sm font-extrabold cursor-pointer ${
               subMode === 'kenal' ? 'toy-btn-blue' : 'toy-btn-white text-[#1E293B]'
             }`}
           >
@@ -400,7 +404,7 @@ export const ColorShapeExplorer: React.FC<ColorShapeExplorerProps> = ({
               setSubMode('tebak');
               setFeedback('idle');
             }}
-            className={`toy-btn min-h-[44px] px-4 rounded-full text-xs sm:text-sm font-extrabold cursor-pointer ${
+            className={`toy-btn min-h-[36px] lg:min-h-[44px] px-3 lg:px-4 rounded-full text-xs lg:text-sm font-extrabold cursor-pointer ${
               subMode === 'tebak' ? 'toy-btn-violet' : 'toy-btn-white text-[#1E293B]'
             }`}
           >
@@ -411,17 +415,17 @@ export const ColorShapeExplorer: React.FC<ColorShapeExplorerProps> = ({
 
       {subMode === 'kenal' ? (
         <>
-          <div className="toy-card bg-[#F0F9FF] border-[#7DD3FC] border-b-[#0284C7] p-6 sm:p-7 flex flex-col sm:flex-row items-center justify-center gap-6">
-            <div className="w-32 h-32 rounded-3xl bg-white border-2 border-[#BAE6FD] flex items-center justify-center shadow-sm">
-              <ShapeGraphic shape={selectedShape} size={96} />
+          <div className="toy-card bg-[#F0F9FF] border-[#7DD3FC] border-b-[#0284C7] p-4 sm:p-5 lg:p-7 flex flex-row items-center justify-center gap-4 lg:gap-6">
+            <div className="w-20 h-20 sm:w-24 sm:h-24 lg:w-32 lg:h-32 rounded-2xl lg:rounded-3xl bg-white border-2 border-[#BAE6FD] flex items-center justify-center shadow-sm shrink-0">
+              <ShapeGraphic shape={selectedShape} size={96} className="w-14 h-14 sm:w-16 sm:h-16 lg:w-24 lg:h-24" />
             </div>
-            <div className="flex flex-col items-center sm:items-start gap-2 text-center sm:text-left">
-              <span className="px-3 py-0.5 rounded-full bg-white border border-[#7DD3FC] text-xs font-extrabold text-[#0369A1]">
+            <div className="flex flex-col items-start gap-1.5 lg:gap-2 text-left min-w-0">
+              <span className="px-2.5 py-0.5 rounded-full bg-white border border-[#7DD3FC] text-[11px] lg:text-xs font-extrabold text-[#0369A1]">
                 {selectedShape.sidesLabel}
               </span>
-              <p className="text-2xl sm:text-3xl font-extrabold text-[#0F172A]">{selectedShape.name}</p>
-              <div className="flex items-center gap-2 text-sm font-bold text-[#475569]">
-                <CountableIcon kind={selectedShape.exampleIcon} size={30} />
+              <p className="text-xl sm:text-2xl lg:text-3xl font-extrabold text-[#0F172A] leading-tight">{selectedShape.name}</p>
+              <div className="flex items-center gap-1.5 lg:gap-2 text-xs lg:text-sm font-bold text-[#475569]">
+                <CountableIcon kind={selectedShape.exampleIcon} size={30} className="w-6 h-6 lg:w-[30px] lg:h-[30px]" />
                 <span>Seperti {selectedShape.exampleWord}</span>
               </div>
               <AudioButton
@@ -431,7 +435,7 @@ export const ColorShapeExplorer: React.FC<ColorShapeExplorerProps> = ({
             </div>
           </div>
 
-          <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
+          <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 lg:gap-3">
             {SHAPES.map((shape) => {
               const isSelected = selectedShape.id === shape.id;
               return (
@@ -442,12 +446,12 @@ export const ColorShapeExplorer: React.FC<ColorShapeExplorerProps> = ({
                     setSelectedShape(shape);
                     onSpeak(`${shape.name}. ${shape.sidesLabel}`);
                   }}
-                  className={`toy-btn toy-btn-white rounded-2xl p-3.5 min-h-[120px] flex flex-col items-center justify-center gap-2 cursor-pointer ${
-                    isSelected ? 'ring-4 ring-[#FACC15] border-[#0284C7] border-b-[#0369A1]' : ''
+                  className={`toy-btn toy-btn-white rounded-xl lg:rounded-2xl p-2.5 lg:p-3.5 min-h-[88px] lg:min-h-[120px] flex flex-col items-center justify-center gap-1.5 lg:gap-2 cursor-pointer ${
+                    isSelected ? 'ring-3 lg:ring-4 ring-[#FACC15] border-[#0284C7] border-b-[#0369A1]' : ''
                   }`}
                 >
-                  <ShapeGraphic shape={shape} size={58} />
-                  <span className="text-sm font-extrabold text-[#1E293B] text-center leading-tight">{shape.name}</span>
+                  <ShapeGraphic shape={shape} size={58} className="w-10 h-10 lg:w-[58px] lg:h-[58px]" />
+                  <span className="text-xs lg:text-sm font-extrabold text-[#1E293B] text-center leading-tight">{shape.name}</span>
                 </button>
               );
             })}
@@ -457,26 +461,26 @@ export const ColorShapeExplorer: React.FC<ColorShapeExplorerProps> = ({
             <button
               type="button"
               onClick={() => onComplete(`Kenal Bentuk ${selectedShape.name}`)}
-              className="toy-btn toy-btn-green inline-flex items-center gap-2 min-h-[48px] px-6 rounded-full text-sm font-extrabold cursor-pointer"
+              className="toy-btn toy-btn-green inline-flex items-center gap-2 min-h-[42px] lg:min-h-[48px] px-5 lg:px-6 rounded-full text-xs lg:text-sm font-extrabold cursor-pointer"
             >
-              <CheckCircle2 className="w-5 h-5" /> Tandai Selesai (+2 Bintang)
+              <CheckCircle2 className="w-4 h-4 lg:w-5 lg:h-5" /> Tandai Selesai (+2 Bintang)
             </button>
           </div>
         </>
       ) : (
-        <div className="space-y-5">
-          <div className="flex flex-wrap items-center justify-between gap-3">
-            <span className="px-3 py-1 rounded-full bg-[#F5F3FF] border border-[#C4B5FD] text-xs font-extrabold text-[#6D28D9] tabular-nums">
+        <div className="space-y-3.5 lg:space-y-5">
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <span className="px-2.5 py-0.5 lg:px-3 lg:py-1 rounded-full bg-[#F5F3FF] border border-[#C4B5FD] text-[11px] lg:text-xs font-extrabold text-[#6D28D9] tabular-nums">
               {quizIdx + 1} / {SHAPE_QUIZ_ROUNDS.length} · Bentuk Apa Ini?
             </span>
-            <div className="flex items-center gap-2">
+            <div className="flex items-center gap-1.5 lg:gap-2">
               <button
                 type="button"
                 onClick={() => {
                   setQuizIdx(pickRandomNext(SHAPE_QUIZ_ROUNDS.length, quizIdx));
                   setFeedback('idle');
                 }}
-                className="toy-btn toy-btn-white inline-flex items-center gap-1.5 min-h-[44px] px-4 rounded-full text-xs font-extrabold cursor-pointer"
+                className="toy-btn toy-btn-white inline-flex items-center gap-1.5 min-h-[36px] lg:min-h-[44px] px-3 lg:px-4 rounded-full text-[11px] lg:text-xs font-extrabold cursor-pointer"
               >
                 <Shuffle className="w-3.5 h-3.5" aria-hidden="true" /> Acak
               </button>
@@ -484,11 +488,11 @@ export const ColorShapeExplorer: React.FC<ColorShapeExplorerProps> = ({
             </div>
           </div>
 
-          <div className="toy-card bg-[#F5F3FF] border-[#A78BFA] border-b-[#6D28D9] py-7 flex flex-col items-center justify-center gap-2">
-            <ShapeGraphic shape={targetShape} size={120} />
+          <div className="toy-card bg-[#F5F3FF] border-[#A78BFA] border-b-[#6D28D9] py-5 lg:py-7 flex flex-col items-center justify-center gap-2">
+            <ShapeGraphic shape={targetShape} size={120} className="w-20 h-20 sm:w-24 sm:h-24 lg:w-[120px] lg:h-[120px]" />
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-2 lg:gap-3">
             {shapeRound.optionIds.map((optId) => {
               const s = SHAPES.find((item) => item.id === optId)!;
               return (
@@ -499,7 +503,7 @@ export const ColorShapeExplorer: React.FC<ColorShapeExplorerProps> = ({
                   onClick={() =>
                     handleQuizAnswer(s.id === targetShape.id, SHAPE_QUIZ_ROUNDS.length, `Tebak Bentuk ${targetShape.name}`)
                   }
-                  className="toy-btn toy-btn-violet min-h-[62px] rounded-2xl text-lg font-extrabold disabled:opacity-65 cursor-pointer"
+                  className="toy-btn toy-btn-violet min-h-[48px] lg:min-h-[62px] rounded-xl lg:rounded-2xl text-sm sm:text-base lg:text-lg font-extrabold disabled:opacity-65 cursor-pointer"
                 >
                   {s.name}
                 </button>
@@ -510,14 +514,14 @@ export const ColorShapeExplorer: React.FC<ColorShapeExplorerProps> = ({
       )}
 
       {feedback === 'correct' && (
-        <div role="status" className="toy-card bg-[#DCFCE7] border-[#4ADE80] border-b-[#15803D] px-5 py-3 flex items-center justify-center gap-2 text-base font-extrabold text-[#15803D]">
-          <CheckCircle2 className="w-5 h-5 shrink-0" />
+        <div role="status" className="toy-card bg-[#DCFCE7] border-[#4ADE80] border-b-[#15803D] px-4 py-2.5 lg:px-5 lg:py-3 flex items-center justify-center gap-2 text-sm lg:text-base font-extrabold text-[#15803D]">
+          <CheckCircle2 className="w-4 h-4 lg:w-5 lg:h-5 shrink-0" />
           Benar! Hebat sekali!
         </div>
       )}
       {feedback === 'retry' && (
-        <div role="status" className="toy-card bg-[#FFF7ED] border-[#FB923C] border-b-[#C2410C] px-5 py-3 flex items-center justify-center gap-2 text-base font-extrabold text-[#C2410C]">
-          <HelpCircle className="w-5 h-5 shrink-0" />
+        <div role="status" className="toy-card bg-[#FFF7ED] border-[#FB923C] border-b-[#C2410C] px-4 py-2.5 lg:px-5 lg:py-3 flex items-center justify-center gap-2 text-sm lg:text-base font-extrabold text-[#C2410C]">
+          <HelpCircle className="w-4 h-4 lg:w-5 lg:h-5 shrink-0" />
           Yuk coba tebak lagi!
         </div>
       )}

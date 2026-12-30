@@ -20,30 +20,30 @@ export const AudioControlBar: React.FC = () => {
   }, []);
 
   return (
-    <div className="rounded-2xl bg-white border border-[#E2E8F0] px-4 py-3">
-      <div className="flex flex-wrap items-center justify-between gap-3">
+    <div className="rounded-xl lg:rounded-2xl bg-white border border-[#E2E8F0] px-3 py-2 lg:px-4 lg:py-3">
+      <div className="flex flex-wrap items-center justify-between gap-2 lg:gap-3">
         <button
           type="button"
           onClick={() => setAudioSettings({ enabled: !audioSettings.enabled })}
-          className={`inline-flex items-center gap-2 min-h-[38px] px-4 rounded-full text-xs sm:text-sm font-bold cursor-pointer transition-colors ${
+          className={`inline-flex items-center gap-1.5 min-h-[34px] lg:min-h-[38px] px-3 lg:px-4 rounded-full text-xs lg:text-sm font-bold cursor-pointer transition-colors ${
             audioSettings.enabled
               ? 'bg-[#EFF6FF] text-[#1D4ED8] border border-[#BFDBFE]'
               : 'bg-[#F1F5F9] text-[#475569]'
           }`}
         >
-          {audioSettings.enabled ? <Volume2 className="w-4 h-4" /> : <VolumeX className="w-4 h-4" />}
+          {audioSettings.enabled ? <Volume2 className="w-3.5 h-3.5 lg:w-4 lg:h-4" /> : <VolumeX className="w-3.5 h-3.5 lg:w-4 lg:h-4" />}
           <span>{audioSettings.enabled ? 'Suara Aktif' : 'Suara Mati'}</span>
         </button>
 
-        <div className="flex items-center gap-3 text-xs text-[#64748B]">
-          <span className="tabular-nums hidden sm:inline">
+        <div className="flex items-center gap-2 lg:gap-3 text-[11px] lg:text-xs text-[#64748B]">
+          <span className="tabular-nums hidden md:inline">
             Kecepatan {audioSettings.rate.toFixed(2)}x · Volume {Math.round(audioSettings.volume * 100)}%
           </span>
           <button
             type="button"
             onClick={() => setExpanded((prev) => !prev)}
             aria-expanded={expanded}
-            className="inline-flex items-center gap-1.5 min-h-[38px] px-3.5 rounded-full border border-[#CBD5E1] text-xs font-bold text-[#334155] hover:bg-[#F8FAFC] cursor-pointer"
+            className="inline-flex items-center gap-1.5 min-h-[34px] lg:min-h-[38px] px-3 lg:px-3.5 rounded-full border border-[#CBD5E1] text-[11px] lg:text-xs font-bold text-[#334155] hover:bg-[#F8FAFC] cursor-pointer"
           >
             <SlidersHorizontal className="w-3.5 h-3.5" aria-hidden="true" />
             <span>Atur Audio</span>

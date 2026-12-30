@@ -207,9 +207,9 @@ export const BerhitungPage: React.FC = () => {
   };
 
   return (
-    <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8 py-6 sm:py-8 space-y-6">
+    <div className="mx-auto max-w-6xl px-3 sm:px-5 lg:px-8 py-4 lg:py-8 space-y-4 lg:space-y-6">
       {/* Underwater Scenic Header */}
-      <section className="relative overflow-hidden toy-card border-[#4ADE80] border-b-[#15803D] bg-[#E0F2FE] p-5 sm:p-7">
+      <section className="relative overflow-hidden toy-card border-[#4ADE80] border-b-[#15803D] bg-[#E0F2FE] px-4 py-3 sm:p-5 lg:p-7">
         <img
           src={BRAND_ASSETS.bgUnderwater}
           alt=""
@@ -220,24 +220,24 @@ export const BerhitungPage: React.FC = () => {
           aria-hidden="true"
           className="absolute inset-0 bg-gradient-to-r from-white/55 via-white/25 to-transparent pointer-events-none"
         />
-        <div className="relative flex flex-col sm:flex-row items-center justify-between gap-4">
-          <div className="space-y-1.5 text-center sm:text-left">
-            <span className="inline-flex px-3.5 py-1 rounded-full bg-white/95 border border-[#86EFAC] text-xs font-extrabold text-[#15803D]">
+        <div className="relative flex flex-row items-center justify-between gap-3">
+          <div className="space-y-1 text-left min-w-0">
+            <span className="inline-flex px-2.5 py-0.5 lg:px-3.5 lg:py-1 rounded-full bg-white/95 border border-[#86EFAC] text-[11px] lg:text-xs font-extrabold text-[#15803D]">
               Level {activeChild.levels.berhitung} · {activeChild.displayName}
             </span>
-            <h1 className="text-3xl sm:text-4xl font-extrabold text-[#0F172A] drop-shadow-[0_2px_0_rgba(255,255,255,0.95)]">
+            <h1 className="text-xl sm:text-2xl lg:text-4xl font-extrabold text-[#0F172A] drop-shadow-[0_2px_0_rgba(255,255,255,0.95)] leading-tight">
               Dunia Berhitung
             </h1>
           </div>
-          <Mascot mood="count" size="md" className="float-soft" />
+          <Mascot mood="count" size="md" className="float-soft shrink-0" />
         </div>
       </section>
 
       <AudioControlBar />
 
       {/* Main Tactile Stage */}
-      <section className="toy-card bg-white border-[#86EFAC] border-b-[#16A34A] p-4 sm:p-7 space-y-6">
-        <div className="grid grid-cols-4 sm:grid-cols-8 gap-2" role="tablist" aria-label="Pilih topik berhitung">
+      <section className="toy-card bg-white border-[#86EFAC] border-b-[#16A34A] p-3 sm:p-4 lg:p-7 space-y-4 lg:space-y-6">
+        <div className="grid grid-cols-4 sm:grid-cols-8 gap-1.5 lg:gap-2" role="tablist" aria-label="Pilih topik berhitung">
           {[
             { key: 'angka', label: '1–10' },
             { key: 'angka-lanjut', label: '11–20' },
@@ -256,7 +256,7 @@ export const BerhitungPage: React.FC = () => {
                 role="tab"
                 aria-selected={active}
                 onClick={() => switchTab(t.key as MathTab)}
-                className={`toy-btn min-h-[46px] px-1.5 sm:px-2.5 rounded-2xl text-xs sm:text-sm font-extrabold cursor-pointer whitespace-nowrap ${
+                className={`toy-btn min-h-[38px] lg:min-h-[46px] px-1 lg:px-2.5 rounded-xl lg:rounded-2xl text-[11px] sm:text-xs lg:text-sm font-extrabold cursor-pointer whitespace-nowrap ${
                   active
                     ? 'toy-btn-green'
                     : 'bg-[#F0FDF4] border-[#86EFAC] border-b-[#22C55E] text-[#15803D]'
@@ -270,9 +270,9 @@ export const BerhitungPage: React.FC = () => {
 
         {/* 1. Number Puzzle Strips 1-10 */}
         {tab === 'angka' && (
-          <div className="space-y-6">
-            <div className="flex items-center justify-between gap-3">
-              <h2 className="text-xl font-extrabold text-[#1E293B]">Puzzle Angka 1–10</h2>
+          <div className="space-y-4 lg:space-y-6">
+            <div className="flex items-center justify-between gap-2">
+              <h2 className="text-base sm:text-lg lg:text-xl font-extrabold text-[#1E293B]">Puzzle Angka 1–10</h2>
               <AudioButton text={`Angka ${selectedNumber.word}`} label="Dengar" />
             </div>
 
@@ -285,7 +285,7 @@ export const BerhitungPage: React.FC = () => {
               />
             </div>
 
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 lg:gap-3">
               {NUMBERS_1_10.map((n) => (
                 <NumberPuzzleStrip
                   key={n.value}
@@ -308,9 +308,9 @@ export const BerhitungPage: React.FC = () => {
                 onClick={() =>
                   markLessonCompleted(activeChild.id, 'count-1', 'berhitung', `Kenal Angka ${selectedNumber.value}`)
                 }
-                className="toy-btn toy-btn-green inline-flex items-center gap-2 min-h-[48px] px-6 rounded-full text-sm font-extrabold cursor-pointer"
+                className="toy-btn toy-btn-green inline-flex items-center gap-2 min-h-[42px] lg:min-h-[48px] px-5 lg:px-6 rounded-full text-xs lg:text-sm font-extrabold cursor-pointer"
               >
-                <CheckCircle2 className="w-5 h-5" /> Tandai Selesai (+2 Bintang)
+                <CheckCircle2 className="w-4 h-4 lg:w-5 lg:h-5" /> Tandai Selesai (+2 Bintang)
               </button>
             </div>
           </div>
@@ -318,9 +318,9 @@ export const BerhitungPage: React.FC = () => {
 
         {/* 1b. Number Puzzle Strips 11-20 */}
         {tab === 'angka-lanjut' && (
-          <div className="space-y-6">
-            <div className="flex items-center justify-between gap-3">
-              <h2 className="text-xl font-extrabold text-[#1E293B]">Puzzle Angka 11–20</h2>
+          <div className="space-y-4 lg:space-y-6">
+            <div className="flex items-center justify-between gap-2">
+              <h2 className="text-base sm:text-lg lg:text-xl font-extrabold text-[#1E293B]">Puzzle Angka 11–20</h2>
               <AudioButton text={`Angka ${selectedTeen.word}`} label="Dengar" />
             </div>
 
@@ -333,7 +333,7 @@ export const BerhitungPage: React.FC = () => {
               />
             </div>
 
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 lg:gap-3">
               {NUMBERS_11_20.map((n) => (
                 <NumberPuzzleStrip
                   key={n.value}
@@ -356,9 +356,9 @@ export const BerhitungPage: React.FC = () => {
                 onClick={() =>
                   markLessonCompleted(activeChild.id, 'count-3', 'berhitung', `Kenal Angka ${selectedTeen.value}`)
                 }
-                className="toy-btn toy-btn-green inline-flex items-center gap-2 min-h-[48px] px-6 rounded-full text-sm font-extrabold cursor-pointer"
+                className="toy-btn toy-btn-green inline-flex items-center gap-2 min-h-[42px] lg:min-h-[48px] px-5 lg:px-6 rounded-full text-xs lg:text-sm font-extrabold cursor-pointer"
               >
-                <CheckCircle2 className="w-5 h-5" /> Tandai Selesai (+2 Bintang)
+                <CheckCircle2 className="w-4 h-4 lg:w-5 lg:h-5" /> Tandai Selesai (+2 Bintang)
               </button>
             </div>
           </div>
@@ -368,52 +368,52 @@ export const BerhitungPage: React.FC = () => {
         {tab === 'banding' && (() => {
           const cur = COMPARE_TASKS[cmpIdx];
           return (
-            <div className="space-y-5">
-              <div className="flex flex-wrap items-center justify-between gap-3">
-                <div className="flex items-center gap-2.5">
-                  <h2 className="text-xl font-extrabold text-[#1E293B]">Banyak atau Sedikit?</h2>
-                  <span className="px-2.5 py-0.5 rounded-full bg-[#EFF6FF] border border-[#93C5FD] text-xs font-extrabold text-[#1D4ED8] tabular-nums">
+            <div className="space-y-3.5 lg:space-y-5">
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <div className="flex items-center gap-2">
+                  <h2 className="text-base sm:text-lg lg:text-xl font-extrabold text-[#1E293B]">Banyak atau Sedikit?</h2>
+                  <span className="px-2 py-0.5 rounded-full bg-[#EFF6FF] border border-[#93C5FD] text-[11px] lg:text-xs font-extrabold text-[#1D4ED8] tabular-nums">
                     {cmpIdx + 1} / {COMPARE_TASKS.length}
                   </span>
                 </div>
-                <div className="flex items-center gap-2">
+                <div className="flex items-center gap-1.5 lg:gap-2">
                   <button
                     type="button"
                     onClick={() => {
                       setCmpIdx(pickRandomNext(COMPARE_TASKS.length, cmpIdx));
                       setFeedback('idle');
                     }}
-                    className="toy-btn toy-btn-white inline-flex items-center gap-1.5 min-h-[40px] px-3.5 rounded-full text-xs font-extrabold cursor-pointer"
+                    className="toy-btn toy-btn-white inline-flex items-center gap-1.5 min-h-[36px] lg:min-h-[40px] px-3 lg:px-3.5 rounded-full text-[11px] lg:text-xs font-extrabold cursor-pointer"
                   >
                     <Shuffle className="w-3.5 h-3.5" aria-hidden="true" /> Acak
                   </button>
                   <AudioButton text={`${cur.a} dibanding ${cur.b}`} label="Dengar" />
                 </div>
               </div>
-              <div className="toy-card bg-[#E0F2FE] border-[#38BDF8] border-b-[#0284C7] p-6 grid grid-cols-1 sm:grid-cols-11 gap-4 items-center text-center">
-                <div className="sm:col-span-5 flex flex-col items-center gap-2">
-                  <span className="text-4xl font-extrabold text-[#0369A1] tabular-nums">{cur.a}</span>
-                  <div className="flex flex-wrap justify-center gap-1.5">
+              <div className="toy-card bg-[#E0F2FE] border-[#38BDF8] border-b-[#0284C7] p-3.5 sm:p-5 lg:p-6 grid grid-cols-[1fr_auto_1fr] gap-2 sm:gap-4 items-center text-center">
+                <div className="flex flex-col items-center gap-1.5 lg:gap-2">
+                  <span className="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-[#0369A1] tabular-nums">{cur.a}</span>
+                  <div className="flex flex-wrap justify-center gap-1 lg:gap-1.5">
                     {Array.from({ length: cur.a }).map((_, i) => (
-                      <CountableIcon key={i} kind={cur.icon} size={36} />
+                      <CountableIcon key={i} kind={cur.icon} size={36} className="w-6 h-6 sm:w-7 sm:h-7 lg:w-9 lg:h-9" />
                     ))}
                   </div>
                 </div>
-                <div className="sm:col-span-1 flex justify-center">
-                  <span className="w-12 h-12 rounded-2xl bg-white border-2 border-[#0284C7] border-b-[4px] flex items-center justify-center text-2xl font-extrabold text-[#0369A1]">
+                <div className="flex justify-center">
+                  <span className="w-9 h-9 sm:w-10 sm:h-10 lg:w-12 lg:h-12 rounded-xl lg:rounded-2xl bg-white border-2 border-[#0284C7] border-b-[3px] lg:border-b-[4px] flex items-center justify-center text-lg lg:text-2xl font-extrabold text-[#0369A1]">
                     ?
                   </span>
                 </div>
-                <div className="sm:col-span-5 flex flex-col items-center gap-2">
-                  <span className="text-4xl font-extrabold text-[#0369A1] tabular-nums">{cur.b}</span>
-                  <div className="flex flex-wrap justify-center gap-1.5">
+                <div className="flex flex-col items-center gap-1.5 lg:gap-2">
+                  <span className="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-[#0369A1] tabular-nums">{cur.b}</span>
+                  <div className="flex flex-wrap justify-center gap-1 lg:gap-1.5">
                     {Array.from({ length: cur.b }).map((_, i) => (
-                      <CountableIcon key={i} kind={cur.icon} size={36} />
+                      <CountableIcon key={i} kind={cur.icon} size={36} className="w-6 h-6 sm:w-7 sm:h-7 lg:w-9 lg:h-9" />
                     ))}
                   </div>
                 </div>
               </div>
-              <div className="grid grid-cols-3 gap-3">
+              <div className="grid grid-cols-3 gap-2 lg:gap-3">
                 {[
                   { sym: '<', label: '< Kecil' },
                   { sym: '=', label: '= Sama' },
@@ -427,7 +427,7 @@ export const BerhitungPage: React.FC = () => {
                         setCmpIdx((i) => (i + 1) % COMPARE_TASKS.length)
                       )
                     }
-                    className="toy-btn toy-btn-blue min-h-[62px] rounded-2xl text-lg sm:text-xl font-extrabold cursor-pointer"
+                    className="toy-btn toy-btn-blue min-h-[48px] lg:min-h-[62px] rounded-xl lg:rounded-2xl text-sm sm:text-base lg:text-xl font-extrabold cursor-pointer"
                   >
                     {opt.label}
                   </button>
@@ -441,43 +441,43 @@ export const BerhitungPage: React.FC = () => {
         {tab === 'tambah' && (() => {
           const cur = ADD_TASKS[addIdx];
           return (
-            <div className="space-y-5">
-              <div className="flex flex-wrap items-center justify-between gap-3">
-                <div className="flex items-center gap-2.5">
-                  <h2 className="text-xl font-extrabold text-[#1E293B]">Ayo Tambah</h2>
-                  <span className="px-2.5 py-0.5 rounded-full bg-[#F0FDF4] border border-[#86EFAC] text-xs font-extrabold text-[#15803D] tabular-nums">
+            <div className="space-y-3.5 lg:space-y-5">
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <div className="flex items-center gap-2">
+                  <h2 className="text-base sm:text-lg lg:text-xl font-extrabold text-[#1E293B]">Ayo Tambah</h2>
+                  <span className="px-2 py-0.5 rounded-full bg-[#F0FDF4] border border-[#86EFAC] text-[11px] lg:text-xs font-extrabold text-[#15803D] tabular-nums">
                     {addIdx + 1} / {ADD_TASKS.length}
                   </span>
                 </div>
-                <div className="flex items-center gap-2">
+                <div className="flex items-center gap-1.5 lg:gap-2">
                   <button
                     type="button"
                     onClick={() => {
                       setAddIdx(pickRandomNext(ADD_TASKS.length, addIdx));
                       setFeedback('idle');
                     }}
-                    className="toy-btn toy-btn-white inline-flex items-center gap-1.5 min-h-[40px] px-3.5 rounded-full text-xs font-extrabold cursor-pointer"
+                    className="toy-btn toy-btn-white inline-flex items-center gap-1.5 min-h-[36px] lg:min-h-[40px] px-3 lg:px-3.5 rounded-full text-[11px] lg:text-xs font-extrabold cursor-pointer"
                   >
                     <Shuffle className="w-3.5 h-3.5" aria-hidden="true" /> Acak
                   </button>
                   <AudioButton text={`${cur.a} ditambah ${cur.b} sama dengan berapa?`} label="Dengar" />
                 </div>
               </div>
-              <div className="toy-card bg-[#F0FDF4] border-[#4ADE80] border-b-[#15803D] py-6 px-4 flex flex-wrap items-center justify-center gap-4">
-                <div className="flex flex-wrap justify-center gap-1.5">
+              <div className="toy-card bg-[#F0FDF4] border-[#4ADE80] border-b-[#15803D] py-4 lg:py-6 px-3 lg:px-4 flex flex-wrap items-center justify-center gap-2.5 lg:gap-4">
+                <div className="flex flex-wrap justify-center gap-1 lg:gap-1.5">
                   {Array.from({ length: cur.a }).map((_, i) => (
-                    <CountableIcon key={`a-${i}`} kind={cur.icon} size={42} />
+                    <CountableIcon key={`a-${i}`} kind={cur.icon} size={42} className="w-7 h-7 sm:w-8 sm:h-8 lg:w-[42px] lg:h-[42px]" />
                   ))}
                 </div>
-                <span className="text-4xl font-extrabold text-[#15803D]">+</span>
-                <div className="flex flex-wrap justify-center gap-1.5">
+                <span className="text-2xl lg:text-4xl font-extrabold text-[#15803D]">+</span>
+                <div className="flex flex-wrap justify-center gap-1 lg:gap-1.5">
                   {Array.from({ length: cur.b }).map((_, i) => (
-                    <CountableIcon key={`b-${i}`} kind={cur.icon} size={42} />
+                    <CountableIcon key={`b-${i}`} kind={cur.icon} size={42} className="w-7 h-7 sm:w-8 sm:h-8 lg:w-[42px] lg:h-[42px]" />
                   ))}
                 </div>
-                <span className="text-3xl font-extrabold text-[#15803D]">= ?</span>
+                <span className="text-xl lg:text-3xl font-extrabold text-[#15803D]">= ?</span>
               </div>
-              <div className="grid grid-cols-3 gap-3">
+              <div className="grid grid-cols-3 gap-2 lg:gap-3">
                 {cur.options.map((opt) => (
                   <button
                     key={opt}
@@ -487,7 +487,7 @@ export const BerhitungPage: React.FC = () => {
                         setAddIdx((i) => (i + 1) % ADD_TASKS.length)
                       )
                     }
-                    className="toy-btn toy-btn-blue min-h-[68px] rounded-2xl text-3xl font-extrabold tabular-nums cursor-pointer"
+                    className="toy-btn toy-btn-blue min-h-[52px] lg:min-h-[68px] rounded-xl lg:rounded-2xl text-2xl lg:text-3xl font-extrabold tabular-nums cursor-pointer"
                   >
                     {opt}
                   </button>
@@ -501,40 +501,40 @@ export const BerhitungPage: React.FC = () => {
         {tab === 'kurang' && (() => {
           const cur = SUB_TASKS[subIdx];
           return (
-            <div className="space-y-5">
-              <div className="flex flex-wrap items-center justify-between gap-3">
-                <div className="flex items-center gap-2.5">
-                  <h2 className="text-xl font-extrabold text-[#1E293B]">Ayo Kurang</h2>
-                  <span className="px-2.5 py-0.5 rounded-full bg-[#FFF7ED] border border-[#FDBA74] text-xs font-extrabold text-[#C2410C] tabular-nums">
+            <div className="space-y-3.5 lg:space-y-5">
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <div className="flex items-center gap-2">
+                  <h2 className="text-base sm:text-lg lg:text-xl font-extrabold text-[#1E293B]">Ayo Kurang</h2>
+                  <span className="px-2 py-0.5 rounded-full bg-[#FFF7ED] border border-[#FDBA74] text-[11px] lg:text-xs font-extrabold text-[#C2410C] tabular-nums">
                     {subIdx + 1} / {SUB_TASKS.length}
                   </span>
                 </div>
-                <div className="flex items-center gap-2">
+                <div className="flex items-center gap-1.5 lg:gap-2">
                   <button
                     type="button"
                     onClick={() => {
                       setSubIdx(pickRandomNext(SUB_TASKS.length, subIdx));
                       setFeedback('idle');
                     }}
-                    className="toy-btn toy-btn-white inline-flex items-center gap-1.5 min-h-[40px] px-3.5 rounded-full text-xs font-extrabold cursor-pointer"
+                    className="toy-btn toy-btn-white inline-flex items-center gap-1.5 min-h-[36px] lg:min-h-[40px] px-3 lg:px-3.5 rounded-full text-[11px] lg:text-xs font-extrabold cursor-pointer"
                   >
                     <Shuffle className="w-3.5 h-3.5" aria-hidden="true" /> Acak
                   </button>
                   <AudioButton text={`Ada ${cur.total} diambil ${cur.minus}, sisa berapa?`} label="Dengar" />
                 </div>
               </div>
-              <div className="toy-card bg-[#FFF7ED] border-[#FB923C] border-b-[#C2410C] py-6 px-4 text-center space-y-3">
-                <div className="flex flex-wrap justify-center gap-2">
+              <div className="toy-card bg-[#FFF7ED] border-[#FB923C] border-b-[#C2410C] py-4 lg:py-6 px-3 lg:px-4 text-center space-y-2.5 lg:space-y-3">
+                <div className="flex flex-wrap justify-center gap-1.5 lg:gap-2">
                   {Array.from({ length: cur.total }).map((_, idx) => (
                     <div
                       key={idx}
                       className={`relative ${idx >= cur.total - cur.minus ? 'opacity-30' : ''}`}
                     >
-                      <CountableIcon kind={cur.icon} size={44} />
+                      <CountableIcon kind={cur.icon} size={44} className="w-8 h-8 sm:w-9 sm:h-9 lg:w-11 lg:h-11" />
                       {idx >= cur.total - cur.minus && (
                         <span
                           aria-hidden="true"
-                          className="absolute inset-0 flex items-center justify-center text-3xl font-extrabold text-[#DC2626]"
+                          className="absolute inset-0 flex items-center justify-center text-2xl lg:text-3xl font-extrabold text-[#DC2626]"
                         >
                           ×
                         </span>
@@ -542,11 +542,11 @@ export const BerhitungPage: React.FC = () => {
                     </div>
                   ))}
                 </div>
-                <p className="text-xl font-extrabold text-[#9A3412] tabular-nums">
+                <p className="text-lg lg:text-xl font-extrabold text-[#9A3412] tabular-nums">
                   {cur.total} − {cur.minus} = ?
                 </p>
               </div>
-              <div className="grid grid-cols-3 gap-3">
+              <div className="grid grid-cols-3 gap-2 lg:gap-3">
                 {cur.options.map((opt) => (
                   <button
                     key={opt}
@@ -556,7 +556,7 @@ export const BerhitungPage: React.FC = () => {
                         setSubIdx((i) => (i + 1) % SUB_TASKS.length)
                       )
                     }
-                    className="toy-btn toy-btn-orange min-h-[68px] rounded-2xl text-3xl font-extrabold tabular-nums cursor-pointer"
+                    className="toy-btn toy-btn-orange min-h-[52px] lg:min-h-[68px] rounded-xl lg:rounded-2xl text-2xl lg:text-3xl font-extrabold tabular-nums cursor-pointer"
                   >
                     {opt}
                   </button>
@@ -570,50 +570,50 @@ export const BerhitungPage: React.FC = () => {
         {tab === 'cerita' && (() => {
           const cur = STORY_TASKS[storyIdx];
           return (
-            <div className="space-y-5">
-              <div className="flex flex-wrap items-center justify-between gap-3">
-                <div className="flex items-center gap-2.5">
-                  <h2 className="text-xl font-extrabold text-[#1E293B]">Soal Cerita</h2>
-                  <span className="px-2.5 py-0.5 rounded-full bg-[#FEF9C3] border border-[#FACC15] text-xs font-extrabold text-[#854D0E] tabular-nums">
+            <div className="space-y-3.5 lg:space-y-5">
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <div className="flex items-center gap-2">
+                  <h2 className="text-base sm:text-lg lg:text-xl font-extrabold text-[#1E293B]">Soal Cerita</h2>
+                  <span className="px-2 py-0.5 rounded-full bg-[#FEF9C3] border border-[#FACC15] text-[11px] lg:text-xs font-extrabold text-[#854D0E] tabular-nums">
                     {storyIdx + 1} / {STORY_TASKS.length}
                   </span>
                 </div>
-                <div className="flex items-center gap-2">
+                <div className="flex items-center gap-1.5 lg:gap-2">
                   <button
                     type="button"
                     onClick={() => {
                       setStoryIdx(pickRandomNext(STORY_TASKS.length, storyIdx));
                       setFeedback('idle');
                     }}
-                    className="toy-btn toy-btn-white inline-flex items-center gap-1.5 min-h-[40px] px-3.5 rounded-full text-xs font-extrabold cursor-pointer"
+                    className="toy-btn toy-btn-white inline-flex items-center gap-1.5 min-h-[36px] lg:min-h-[40px] px-3 lg:px-3.5 rounded-full text-[11px] lg:text-xs font-extrabold cursor-pointer"
                   >
                     <Shuffle className="w-3.5 h-3.5" aria-hidden="true" /> Acak
                   </button>
                   <AudioButton text={cur.text} label="Bacakan" />
                 </div>
               </div>
-              <div className="toy-card bg-[#FEF9C3] border-[#FACC15] border-b-[#CA8A04] p-6 text-center space-y-4">
-                <p className="text-lg sm:text-xl font-extrabold text-[#1E293B]">{cur.text}</p>
-                <div className="flex flex-wrap items-center justify-center gap-2">
+              <div className="toy-card bg-[#FEF9C3] border-[#FACC15] border-b-[#CA8A04] p-4 lg:p-6 text-center space-y-3 lg:space-y-4">
+                <p className="text-sm sm:text-base lg:text-xl font-extrabold text-[#1E293B] leading-snug">{cur.text}</p>
+                <div className="flex flex-wrap items-center justify-center gap-1.5 lg:gap-2">
                   {Array.from({ length: cur.a }).map((_, idx) => (
                     <CountableIcon
                       key={idx}
                       kind={cur.icon}
                       size={40}
-                      className={cur.op === '-' && idx >= cur.a - cur.b ? 'opacity-30' : ''}
+                      className={`w-7 h-7 sm:w-8 sm:h-8 lg:w-10 lg:h-10 ${cur.op === '-' && idx >= cur.a - cur.b ? 'opacity-30' : ''}`}
                     />
                   ))}
                   {cur.op === '+' && (
                     <>
-                      <span className="text-2xl font-extrabold text-[#15803D] px-1">+</span>
+                      <span className="text-lg lg:text-2xl font-extrabold text-[#15803D] px-0.5 lg:px-1">+</span>
                       {Array.from({ length: cur.b }).map((_, idx) => (
-                        <CountableIcon key={`p-${idx}`} kind={cur.icon} size={40} />
+                        <CountableIcon key={`p-${idx}`} kind={cur.icon} size={40} className="w-7 h-7 sm:w-8 sm:h-8 lg:w-10 lg:h-10" />
                       ))}
                     </>
                   )}
                 </div>
               </div>
-              <div className="grid grid-cols-3 gap-3">
+              <div className="grid grid-cols-3 gap-2 lg:gap-3">
                 {cur.options.map((opt) => (
                   <button
                     key={opt}
@@ -623,7 +623,7 @@ export const BerhitungPage: React.FC = () => {
                         setStoryIdx((i) => (i + 1) % STORY_TASKS.length)
                       )
                     }
-                    className="toy-btn toy-btn-green min-h-[68px] rounded-2xl text-3xl font-extrabold tabular-nums cursor-pointer"
+                    className="toy-btn toy-btn-green min-h-[52px] lg:min-h-[68px] rounded-xl lg:rounded-2xl text-2xl lg:text-3xl font-extrabold tabular-nums cursor-pointer"
                   >
                     {opt}
                   </button>
@@ -650,14 +650,14 @@ export const BerhitungPage: React.FC = () => {
         )}
 
         {feedback === 'correct' && (
-          <div role="status" className="toy-card bg-[#DCFCE7] border-[#4ADE80] border-b-[#15803D] px-5 py-3 flex items-center justify-center gap-2 text-base font-extrabold text-[#15803D]">
-            <CheckCircle2 className="w-5 h-5 shrink-0" />
+          <div role="status" className="toy-card bg-[#DCFCE7] border-[#4ADE80] border-b-[#15803D] px-4 py-2.5 lg:px-5 lg:py-3 flex items-center justify-center gap-2 text-sm lg:text-base font-extrabold text-[#15803D]">
+            <CheckCircle2 className="w-4 h-4 lg:w-5 lg:h-5 shrink-0" />
             Benar! Hebat sekali!
           </div>
         )}
         {feedback === 'retry' && (
-          <div role="status" className="toy-card bg-[#FFF7ED] border-[#FB923C] border-b-[#C2410C] px-5 py-3 flex items-center justify-center gap-2 text-base font-extrabold text-[#C2410C]">
-            <HelpCircle className="w-5 h-5 shrink-0" />
+          <div role="status" className="toy-card bg-[#FFF7ED] border-[#FB923C] border-b-[#C2410C] px-4 py-2.5 lg:px-5 lg:py-3 flex items-center justify-center gap-2 text-sm lg:text-base font-extrabold text-[#C2410C]">
+            <HelpCircle className="w-4 h-4 lg:w-5 lg:h-5 shrink-0" />
             Yuk hitung pelan-pelan lagi!
           </div>
         )}
@@ -669,29 +669,29 @@ export const BerhitungPage: React.FC = () => {
           type="button"
           onClick={() => setShowCurriculum((v) => !v)}
           aria-expanded={showCurriculum}
-          className="w-full px-5 py-4 flex items-center justify-between text-left cursor-pointer"
+          className="w-full px-4 py-3 lg:px-5 lg:py-4 flex items-center justify-between text-left cursor-pointer"
         >
-          <span className="text-base font-extrabold text-[#1E293B]">
+          <span className="text-sm lg:text-base font-extrabold text-[#1E293B]">
             Daftar Materi Orang Tua ({lessons.length})
           </span>
           <ChevronDown
-            className={`w-5 h-5 text-[#64748B] transition-transform ${showCurriculum ? 'rotate-180' : ''}`}
+            className={`w-4 h-4 lg:w-5 lg:h-5 text-[#64748B] transition-transform ${showCurriculum ? 'rotate-180' : ''}`}
             aria-hidden="true"
           />
         </button>
         {showCurriculum && (
-          <div className="px-5 pb-5 grid grid-cols-1 md:grid-cols-2 gap-3 border-t border-[#F1F5F9] pt-4">
+          <div className="px-4 pb-4 lg:px-5 lg:pb-5 grid grid-cols-1 sm:grid-cols-2 gap-2.5 lg:gap-3 border-t border-[#F1F5F9] pt-3 lg:pt-4">
             {lessons.map((lesson, idx) => {
               const done = completedIds.includes(lesson.id);
               return (
-                <article key={lesson.id} className="rounded-2xl bg-[#F8FAFC] border border-[#E2E8F0] p-4 flex items-start justify-between gap-3">
+                <article key={lesson.id} className="rounded-xl lg:rounded-2xl bg-[#F8FAFC] border border-[#E2E8F0] p-3 lg:p-4 flex items-start justify-between gap-2.5">
                   <div>
-                    <p className="text-xs font-bold text-[#64748B]">
+                    <p className="text-[11px] lg:text-xs font-bold text-[#64748B]">
                       {String(idx + 1).padStart(2, '0')}. Level {lesson.level} · {lesson.stageLabel}
                     </p>
-                    <h3 className="text-sm font-extrabold text-[#1E293B] mt-0.5">{lesson.title}</h3>
+                    <h3 className="text-xs lg:text-sm font-extrabold text-[#1E293B] mt-0.5">{lesson.title}</h3>
                   </div>
-                  <span className={`text-xs font-extrabold shrink-0 ${done ? 'text-[#15803D]' : 'text-[#64748B]'}`}>
+                  <span className={`text-[11px] lg:text-xs font-extrabold shrink-0 ${done ? 'text-[#15803D]' : 'text-[#64748B]'}`}>
                     {done ? 'Selesai' : 'Belum'}
                   </span>
                 </article>

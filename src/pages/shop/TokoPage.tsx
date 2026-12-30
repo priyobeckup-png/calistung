@@ -37,9 +37,9 @@ export const TokoPage: React.FC = () => {
   }, [products, category, query]);
 
   return (
-    <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8 py-6 sm:py-8 space-y-6">
+    <div className="mx-auto max-w-6xl px-3.5 sm:px-5 lg:px-8 py-4 sm:py-5 lg:py-8 space-y-4 lg:space-y-6">
       {/* Playful Store Banner */}
-      <section className="relative overflow-hidden toy-card border-[#FACC15] border-b-[#CA8A04] bg-[#FEF9C3] p-5 sm:p-7">
+      <section className="relative overflow-hidden toy-card border-[#FACC15] border-b-[#CA8A04] bg-[#FEF9C3] px-4 py-3 sm:p-5 lg:p-7">
         <img
           src={BRAND_ASSETS.bgPlayroom}
           alt=""
@@ -48,17 +48,17 @@ export const TokoPage: React.FC = () => {
         />
         <div
           aria-hidden="true"
-          className="absolute inset-0 bg-gradient-to-r from-white/65 via-white/35 to-transparent pointer-events-none"
+          className="absolute inset-0 bg-gradient-to-r from-white/70 via-white/35 to-transparent pointer-events-none"
         />
-        <div className="relative flex flex-col sm:flex-row items-center justify-between gap-4">
-          <div className="flex items-center gap-4 text-center sm:text-left">
+        <div className="relative flex flex-row items-center justify-between gap-3">
+          <div className="flex items-center gap-3 text-left">
             <Mascot mood="happy" size="md" className="hidden sm:block float-soft" />
-            <div className="space-y-1.5">
-              <span className="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-white/95 border border-[#FACC15] text-xs font-extrabold text-[#A16207]">
-                <Sparkles className="w-3.5 h-3.5" aria-hidden="true" />
-                Paket &amp; Worksheet Cetak
+            <div className="space-y-0.5 lg:space-y-1.5">
+              <span className="inline-flex items-center gap-1 px-2.5 py-0.5 lg:px-3.5 lg:py-1 rounded-full bg-white/95 border border-[#FACC15] text-[10px] lg:text-xs font-extrabold text-[#A16207]">
+                <Sparkles className="w-3 h-3 lg:w-3.5 lg:h-3.5" aria-hidden="true" />
+                Paket &amp; Worksheet
               </span>
-              <h1 className="text-3xl sm:text-4xl font-extrabold text-[#1E293B] drop-shadow-[0_2px_0_rgba(255,255,255,0.95)]">
+              <h1 className="text-xl sm:text-2xl lg:text-4xl font-extrabold text-[#1E293B] drop-shadow-[0_2px_0_rgba(255,255,255,0.95)] leading-tight">
                 Toko Digital
               </h1>
             </div>
@@ -67,17 +67,17 @@ export const TokoPage: React.FC = () => {
           <button
             type="button"
             onClick={() => setCartOpen(true)}
-            className="toy-btn toy-btn-blue inline-flex items-center justify-center gap-2 min-h-[48px] px-6 rounded-full text-sm font-extrabold cursor-pointer whitespace-nowrap shrink-0 tabular-nums"
+            className="toy-btn toy-btn-blue inline-flex items-center justify-center gap-1.5 min-h-[38px] lg:min-h-[48px] px-3.5 lg:px-6 rounded-full text-xs lg:text-sm font-extrabold cursor-pointer whitespace-nowrap shrink-0 tabular-nums"
           >
-            <ShoppingBag className="w-4 h-4" aria-hidden="true" />
+            <ShoppingBag className="w-3.5 h-3.5 lg:w-4 lg:h-4" aria-hidden="true" />
             <span>Keranjang ({cartTotals.itemCount})</span>
           </button>
         </div>
       </section>
 
       {/* Search & Category Filter */}
-      <div className="flex flex-col lg:flex-row gap-4 lg:items-center justify-between">
-        <div className="flex flex-wrap gap-2" role="group" aria-label="Filter kategori produk">
+      <div className="flex flex-col lg:flex-row gap-3 lg:gap-4 lg:items-center justify-between">
+        <div className="flex flex-wrap gap-1.5 lg:gap-2" role="group" aria-label="Filter kategori produk">
           {CATEGORIES.map((cat) => {
             const active = category === cat.key;
             return (
@@ -85,7 +85,7 @@ export const TokoPage: React.FC = () => {
                 key={cat.key}
                 type="button"
                 onClick={() => setCategory(cat.key)}
-                className={`toy-btn min-h-[44px] px-4 rounded-full text-sm font-extrabold cursor-pointer ${
+                className={`toy-btn min-h-[36px] lg:min-h-[44px] px-3 lg:px-4 rounded-full text-xs lg:text-sm font-extrabold cursor-pointer ${
                   active ? cat.activeClass : 'toy-btn-white'
                 }`}
               >
@@ -120,7 +120,7 @@ export const TokoPage: React.FC = () => {
           <p className="text-sm font-semibold text-[#64748B]">Coba ubah kata kunci atau pilih kategori Semua.</p>
         </div>
       ) : (
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <div className="grid grid-cols-2 md:grid-cols-3 gap-2.5 sm:gap-4 lg:gap-6">
           {filteredProducts.map((product) => (
             <ProductCard key={product.id} product={product} />
           ))}

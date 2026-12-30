@@ -226,33 +226,33 @@ export const MembacaPage: React.FC = () => {
   const currentStory = STORIES[storyIdx];
 
   return (
-    <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8 py-6 sm:py-8 space-y-6">
+    <div className="mx-auto max-w-6xl px-3 sm:px-5 lg:px-8 py-4 lg:py-8 space-y-4 lg:space-y-6">
       {/* Compact Illustrated Sky Banner */}
-      <section className="relative overflow-hidden toy-card border-[#60A5FA] border-b-[#1D4ED8] bg-[#EFF6FF] p-5 sm:p-7">
+      <section className="relative overflow-hidden toy-card border-[#60A5FA] border-b-[#1D4ED8] bg-[#EFF6FF] px-4 py-3 sm:p-5 lg:p-7">
         <img
           src={BRAND_ASSETS.bgSky}
           alt=""
           aria-hidden="true"
           className="absolute inset-0 w-full h-full object-cover opacity-55 pointer-events-none"
         />
-        <div className="relative flex flex-col sm:flex-row items-center justify-between gap-4">
-          <div className="space-y-1.5 text-center sm:text-left">
-            <span className="inline-flex px-3.5 py-1 rounded-full bg-white/95 border border-[#93C5FD] text-xs font-extrabold text-[#1D4ED8]">
+        <div className="relative flex flex-row items-center justify-between gap-3">
+          <div className="space-y-1 text-left min-w-0">
+            <span className="inline-flex px-2.5 py-0.5 lg:px-3.5 lg:py-1 rounded-full bg-white/95 border border-[#93C5FD] text-[11px] lg:text-xs font-extrabold text-[#1D4ED8]">
               Level {activeChild.levels.membaca} · {activeChild.displayName}
             </span>
-            <h1 className="text-3xl sm:text-4xl font-extrabold text-[#1E293B] drop-shadow-[0_2px_0_rgba(255,255,255,0.9)]">
+            <h1 className="text-xl sm:text-2xl lg:text-4xl font-extrabold text-[#1E293B] drop-shadow-[0_2px_0_rgba(255,255,255,0.9)] leading-tight">
               Dunia Membaca
             </h1>
           </div>
-          <Mascot mood="read" size="md" className="float-soft" />
+          <Mascot mood="read" size="md" className="float-soft shrink-0" />
         </div>
       </section>
 
       <AudioControlBar />
 
       {/* Main Tactile Interactive Stage */}
-      <section className="toy-card bg-white border-[#93C5FD] border-b-[#2563EB] p-4 sm:p-7 space-y-6">
-        <div className="grid grid-cols-4 lg:grid-cols-8 gap-2" role="tablist" aria-label="Tahap belajar membaca">
+      <section className="toy-card bg-white border-[#93C5FD] border-b-[#2563EB] p-3 sm:p-4 lg:p-7 space-y-4 lg:space-y-6">
+        <div className="grid grid-cols-4 lg:grid-cols-8 gap-1.5 lg:gap-2" role="tablist" aria-label="Tahap belajar membaca">
           {TABS.map((tab) => {
             const done = completedIds.includes(tab.lessonId);
             const active = activeTab === tab.key;
@@ -266,7 +266,7 @@ export const MembacaPage: React.FC = () => {
                   setActiveTab(tab.key);
                   setStoryFeedback('idle');
                 }}
-                className={`toy-btn min-h-[44px] px-2 rounded-2xl text-xs sm:text-sm font-extrabold cursor-pointer whitespace-nowrap ${
+                className={`toy-btn min-h-[38px] lg:min-h-[44px] px-1 lg:px-2 rounded-xl lg:rounded-2xl text-[11px] sm:text-xs lg:text-sm font-extrabold cursor-pointer whitespace-nowrap ${
                   active
                     ? 'toy-btn-blue'
                     : done
@@ -282,12 +282,12 @@ export const MembacaPage: React.FC = () => {
 
         {/* 1. Huruf A–Z — Colorful Bird Cards */}
         {activeTab === 'huruf' && (
-          <div className="space-y-5">
-            <div className="flex items-center justify-between gap-3">
-              <h2 className="text-xl font-extrabold text-[#1E293B]">Burung Huruf A–Z</h2>
+          <div className="space-y-3.5 lg:space-y-5">
+            <div className="flex items-center justify-between gap-2">
+              <h2 className="text-base sm:text-lg lg:text-xl font-extrabold text-[#1E293B]">Burung Huruf A–Z</h2>
               <AudioButton text={`Huruf ${selectedLetter}`} label="Dengar" />
             </div>
-            <div className="grid grid-cols-4 sm:grid-cols-6 md:grid-cols-9 gap-2.5">
+            <div className="grid grid-cols-5 sm:grid-cols-7 md:grid-cols-9 gap-1.5 lg:gap-2.5">
               {ALPHABET.map((letter, idx) => (
                 <BirdLetterCard
                   key={letter}
@@ -301,7 +301,7 @@ export const MembacaPage: React.FC = () => {
                 />
               ))}
             </div>
-            <div className="toy-card bg-[#EFF6FF] border-[#93C5FD] border-b-[#2563EB] p-6 flex flex-col sm:flex-row items-center justify-center gap-6">
+            <div className="toy-card bg-[#EFF6FF] border-[#93C5FD] border-b-[#2563EB] p-4 lg:p-6 flex flex-row items-center justify-center gap-4 lg:gap-6">
               <BirdLetterCard
                 letter={selectedLetter}
                 index={ALPHABET.indexOf(selectedLetter)}
@@ -309,7 +309,7 @@ export const MembacaPage: React.FC = () => {
                 showLowercase
                 onClick={() => speakQuick(`Huruf ${selectedLetter}`)}
               />
-              <p className="text-6xl sm:text-7xl font-extrabold text-[#1D4ED8]">
+              <p className="text-4xl sm:text-5xl lg:text-7xl font-extrabold text-[#1D4ED8]">
                 {selectedLetter} <span className="text-[#2563EB]/80">{selectedLetter.toLowerCase()}</span>
               </p>
             </div>
@@ -318,12 +318,12 @@ export const MembacaPage: React.FC = () => {
 
         {/* 2. Vokal — Accurate Initial-Letter Storybook Icons */}
         {activeTab === 'vokal' && (
-          <div className="space-y-5">
-            <div className="flex items-center justify-between gap-3">
-              <h2 className="text-xl font-extrabold text-[#1E293B]">Huruf Vokal</h2>
+          <div className="space-y-3.5 lg:space-y-5">
+            <div className="flex items-center justify-between gap-2">
+              <h2 className="text-base sm:text-lg lg:text-xl font-extrabold text-[#1E293B]">Huruf Vokal</h2>
               <AudioButton text={selectedVowel.sound} label="Dengar" />
             </div>
-            <div className="grid grid-cols-5 gap-2.5 sm:gap-4 max-w-2xl mx-auto">
+            <div className="grid grid-cols-5 gap-1.5 sm:gap-3 lg:gap-4 max-w-2xl mx-auto">
               {VOWELS.map((v, idx) => (
                 <BirdLetterCard
                   key={v.letter}
@@ -337,11 +337,11 @@ export const MembacaPage: React.FC = () => {
                 />
               ))}
             </div>
-            <div className="toy-card bg-[#FFFDF7] border-[#FACC15] border-b-[#CA8A04] p-6 flex flex-col sm:flex-row items-center justify-center gap-6 text-center sm:text-left">
-              <CountableIcon kind={selectedVowel.icon} size={96} />
+            <div className="toy-card bg-[#FFFDF7] border-[#FACC15] border-b-[#CA8A04] p-4 lg:p-6 flex flex-row items-center justify-center gap-4 lg:gap-6 text-left">
+              <CountableIcon kind={selectedVowel.icon} size={96} className="w-16 h-16 sm:w-20 sm:h-20 lg:w-24 lg:h-24" />
               <div>
-                <p className="text-6xl font-extrabold text-[#1D4ED8] leading-none">{selectedVowel.letter}</p>
-                <p className="text-2xl font-extrabold text-[#1E293B] mt-1">{selectedVowel.word}</p>
+                <p className="text-4xl sm:text-5xl lg:text-6xl font-extrabold text-[#1D4ED8] leading-none">{selectedVowel.letter}</p>
+                <p className="text-lg sm:text-xl lg:text-2xl font-extrabold text-[#1E293B] mt-1">{selectedVowel.word}</p>
               </div>
             </div>
           </div>
@@ -349,12 +349,12 @@ export const MembacaPage: React.FC = () => {
 
         {/* 3. Konsonan (19 Everyday Indonesian Consonants) */}
         {activeTab === 'konsonan' && (
-          <div className="space-y-5">
-            <div className="flex items-center justify-between gap-3">
-              <h2 className="text-xl font-extrabold text-[#1E293B]">Huruf Konsonan ({CONSONANTS.length})</h2>
+          <div className="space-y-3.5 lg:space-y-5">
+            <div className="flex items-center justify-between gap-2">
+              <h2 className="text-base sm:text-lg lg:text-xl font-extrabold text-[#1E293B]">Huruf Konsonan ({CONSONANTS.length})</h2>
               <AudioButton text={`${selectedConsonant.letter} untuk ${selectedConsonant.word}`} label="Dengar" />
             </div>
-            <div className="grid grid-cols-4 sm:grid-cols-6 md:grid-cols-10 gap-2">
+            <div className="grid grid-cols-5 sm:grid-cols-7 md:grid-cols-10 gap-1.5 lg:gap-2">
               {CONSONANTS.map((c, idx) => (
                 <BirdLetterCard
                   key={c.letter}
@@ -368,9 +368,9 @@ export const MembacaPage: React.FC = () => {
                 />
               ))}
             </div>
-            <div className="toy-card bg-[#EFF6FF] border-[#60A5FA] border-b-[#1D4ED8] p-6 flex flex-col sm:flex-row items-center justify-center gap-6 text-center sm:text-left">
-              <CountableIcon kind={selectedConsonant.icon} size={96} />
-              <p className="text-4xl sm:text-5xl font-extrabold text-[#1D4ED8]">
+            <div className="toy-card bg-[#EFF6FF] border-[#60A5FA] border-b-[#1D4ED8] p-4 lg:p-6 flex flex-row items-center justify-center gap-4 lg:gap-6 text-left">
+              <CountableIcon kind={selectedConsonant.icon} size={96} className="w-16 h-16 sm:w-20 sm:h-20 lg:w-24 lg:h-24" />
+              <p className="text-2xl sm:text-3xl lg:text-5xl font-extrabold text-[#1D4ED8]">
                 {selectedConsonant.letter} — <span className="text-[#1E293B]">{selectedConsonant.word}</span>
               </p>
             </div>
@@ -379,13 +379,13 @@ export const MembacaPage: React.FC = () => {
 
         {/* 4. Suku Kata (12 families × 5 vowels = 60 syllables) */}
         {activeTab === 'suku-kata' && (
-          <div className="space-y-5">
-            <div className="flex items-center justify-between gap-3">
-              <h2 className="text-xl font-extrabold text-[#1E293B]">Suku Kata (60 Bunyi)</h2>
+          <div className="space-y-3.5 lg:space-y-5">
+            <div className="flex items-center justify-between gap-2">
+              <h2 className="text-base sm:text-lg lg:text-xl font-extrabold text-[#1E293B]">Suku Kata (60 Bunyi)</h2>
               <AudioButton text={selectedSyllable} label="Dengar" />
             </div>
 
-            <div className="grid grid-cols-4 sm:grid-cols-6 lg:grid-cols-12 gap-2" role="group" aria-label="Pilih keluarga konsonan">
+            <div className="grid grid-cols-6 lg:grid-cols-12 gap-1.5 lg:gap-2" role="group" aria-label="Pilih keluarga konsonan">
               {SYLLABLE_FAMILIES.map((fam, idx) => {
                 const active = idx === familyIdx;
                 return (
@@ -397,7 +397,7 @@ export const MembacaPage: React.FC = () => {
                       setSelectedSyllable(fam.items[0]);
                       speakQuick(fam.items[0]);
                     }}
-                    className={`toy-btn min-h-[44px] rounded-2xl text-sm font-extrabold cursor-pointer ${
+                    className={`toy-btn min-h-[36px] lg:min-h-[44px] rounded-xl lg:rounded-2xl text-xs lg:text-sm font-extrabold cursor-pointer ${
                       active ? 'toy-btn-violet' : 'toy-btn-white'
                     }`}
                   >
@@ -407,7 +407,7 @@ export const MembacaPage: React.FC = () => {
               })}
             </div>
 
-            <div className="grid grid-cols-5 gap-2.5 sm:gap-4 max-w-3xl mx-auto">
+            <div className="grid grid-cols-5 gap-1.5 sm:gap-3 lg:gap-4 max-w-3xl mx-auto">
               {currentFamily.items.map((syl, idx) => {
                 const active = selectedSyllable === syl;
                 return (
@@ -418,7 +418,7 @@ export const MembacaPage: React.FC = () => {
                       setSelectedSyllable(syl);
                       speakQuick(syl);
                     }}
-                    className={`toy-tile min-h-[68px] sm:min-h-[82px] text-2xl sm:text-3xl font-extrabold cursor-pointer ${
+                    className={`toy-tile min-h-[50px] sm:min-h-[64px] lg:min-h-[82px] text-lg sm:text-2xl lg:text-3xl font-extrabold cursor-pointer ${
                       active
                         ? 'bg-[#7C3AED] border-[#5B21B6] border-b-[#4C1D95] text-white scale-105'
                         : SYL_TILE_COLORS[idx % SYL_TILE_COLORS.length]
@@ -430,9 +430,9 @@ export const MembacaPage: React.FC = () => {
               })}
             </div>
 
-            <div className="toy-card bg-[#F5F3FF] border-[#A78BFA] border-b-[#6D28D9] p-6 text-center space-y-2">
-              <p className="text-6xl sm:text-7xl font-extrabold text-[#6D28D9]">{selectedSyllable}</p>
-              <p className="text-sm font-extrabold text-[#5B21B6]">
+            <div className="toy-card bg-[#F5F3FF] border-[#A78BFA] border-b-[#6D28D9] p-4 lg:p-6 text-center space-y-1 lg:space-y-2">
+              <p className="text-4xl sm:text-5xl lg:text-7xl font-extrabold text-[#6D28D9]">{selectedSyllable}</p>
+              <p className="text-xs lg:text-sm font-extrabold text-[#5B21B6]">
                 {currentFamily.items.join(' · ')}
               </p>
             </div>
@@ -441,15 +441,15 @@ export const MembacaPage: React.FC = () => {
 
         {/* 5. Gabung Suku — Wooden Split-Circle Puzzle (12 words) */}
         {activeTab === 'gabungan' && (
-          <div className="space-y-6">
-            <div className="flex items-center justify-between gap-3">
-              <h2 className="text-xl font-extrabold text-[#1E293B]">Puzzle Suku Kata ({COMBINATIONS.length})</h2>
+          <div className="space-y-4 lg:space-y-6">
+            <div className="flex items-center justify-between gap-2">
+              <h2 className="text-base sm:text-lg lg:text-xl font-extrabold text-[#1E293B]">Puzzle Suku Kata ({COMBINATIONS.length})</h2>
               <AudioButton
                 text={`${selectedCombo.parts[0]}. ${selectedCombo.parts[1]}. ${selectedCombo.word}`}
                 label="Eja"
               />
             </div>
-            <div className="grid grid-cols-3 sm:grid-cols-4 md:grid-cols-6 gap-2.5">
+            <div className="grid grid-cols-4 sm:grid-cols-6 gap-1.5 lg:gap-2.5">
               {COMBINATIONS.map((c) => {
                 const active = selectedCombo.word === c.word;
                 return (
@@ -460,19 +460,19 @@ export const MembacaPage: React.FC = () => {
                       setSelectedCombo(c);
                       speakQuick(c.word);
                     }}
-                    className={`toy-tile p-2.5 flex flex-col items-center gap-1 cursor-pointer ${
+                    className={`toy-tile p-1.5 lg:p-2.5 flex flex-col items-center gap-0.5 lg:gap-1 cursor-pointer ${
                       active
                         ? 'bg-[#FEF08A] border-[#CA8A04] border-b-[#A16207]'
                         : 'bg-white border-[#CBD5E1] border-b-[#94A3B8]'
                     }`}
                   >
-                    <CountableIcon kind={c.icon} size={38} />
-                    <span className="text-xs font-extrabold text-[#1E293B] uppercase">{c.parts.join('-')}</span>
+                    <CountableIcon kind={c.icon} size={38} className="w-7 h-7 lg:w-[38px] lg:h-[38px]" />
+                    <span className="text-[10px] lg:text-xs font-extrabold text-[#1E293B] uppercase">{c.parts.join('-')}</span>
                   </button>
                 );
               })}
             </div>
-            <div className="toy-card bg-[#FFFDF7] border-[#FDE68A] border-b-[#D97706] p-6 sm:p-8 flex justify-center">
+            <div className="toy-card bg-[#FFFDF7] border-[#FDE68A] border-b-[#D97706] p-4 sm:p-6 lg:p-8 flex justify-center">
               <SyllablePuzzleCard
                 key={selectedCombo.word}
                 left={selectedCombo.parts[0]}
@@ -487,12 +487,12 @@ export const MembacaPage: React.FC = () => {
 
         {/* 6. Kata (15 words) */}
         {activeTab === 'kata' && (
-          <div className="space-y-5">
-            <div className="flex items-center justify-between gap-3">
-              <h2 className="text-xl font-extrabold text-[#1E293B]">Baca Kata ({WORDS.length})</h2>
+          <div className="space-y-3.5 lg:space-y-5">
+            <div className="flex items-center justify-between gap-2">
+              <h2 className="text-base sm:text-lg lg:text-xl font-extrabold text-[#1E293B]">Baca Kata ({WORDS.length})</h2>
               <AudioButton text={selectedWord.word} label="Baca" />
             </div>
-            <div className="grid grid-cols-3 sm:grid-cols-5 gap-2.5 sm:gap-3">
+            <div className="grid grid-cols-3 sm:grid-cols-5 gap-2 lg:gap-3">
               {WORDS.map((w) => (
                 <button
                   key={w.word}
@@ -501,22 +501,22 @@ export const MembacaPage: React.FC = () => {
                     setSelectedWord(w);
                     speakQuick(w.word);
                   }}
-                  className={`toy-tile p-3 flex flex-col items-center gap-1.5 cursor-pointer ${
+                  className={`toy-tile p-2 lg:p-3 flex flex-col items-center gap-1 lg:gap-1.5 cursor-pointer ${
                     selectedWord.word === w.word
                       ? 'bg-[#DBEAFE] border-[#2563EB] border-b-[#1E3A8A]'
                       : 'bg-white border-[#CBD5E1] border-b-[#94A3B8]'
                   }`}
                 >
-                  <CountableIcon kind={w.icon} size={44} />
-                  <span className="text-xs sm:text-sm font-extrabold text-[#1E293B]">{w.word}</span>
+                  <CountableIcon kind={w.icon} size={44} className="w-8 h-8 lg:w-11 lg:h-11" />
+                  <span className="text-[11px] sm:text-xs lg:text-sm font-extrabold text-[#1E293B]">{w.word}</span>
                 </button>
               ))}
             </div>
-            <div className="toy-card bg-[#EFF6FF] border-[#93C5FD] border-b-[#2563EB] p-8 flex flex-col sm:flex-row items-center justify-center gap-6 text-center">
-              <CountableIcon kind={selectedWord.icon} size={96} />
+            <div className="toy-card bg-[#EFF6FF] border-[#93C5FD] border-b-[#2563EB] p-4 sm:p-6 lg:p-8 flex flex-row items-center justify-center gap-4 lg:gap-6 text-left">
+              <CountableIcon kind={selectedWord.icon} size={96} className="w-16 h-16 sm:w-20 sm:h-20 lg:w-24 lg:h-24" />
               <div>
-                <p className="text-4xl sm:text-5xl font-extrabold text-[#1E293B]">{selectedWord.word}</p>
-                <p className="text-lg font-extrabold text-[#1D4ED8] mt-1">{selectedWord.syllables}</p>
+                <p className="text-2xl sm:text-3xl lg:text-5xl font-extrabold text-[#1E293B]">{selectedWord.word}</p>
+                <p className="text-sm lg:text-lg font-extrabold text-[#1D4ED8] mt-0.5 lg:mt-1">{selectedWord.syllables}</p>
               </div>
             </div>
           </div>
@@ -524,12 +524,12 @@ export const MembacaPage: React.FC = () => {
 
         {/* 7. Kalimat (10 sentences) */}
         {activeTab === 'kalimat' && (
-          <div className="space-y-5">
-            <div className="flex items-center justify-between gap-3">
-              <h2 className="text-xl font-extrabold text-[#1E293B]">Baca Kalimat ({SENTENCES.length})</h2>
+          <div className="space-y-3.5 lg:space-y-5">
+            <div className="flex items-center justify-between gap-2">
+              <h2 className="text-base sm:text-lg lg:text-xl font-extrabold text-[#1E293B]">Baca Kalimat ({SENTENCES.length})</h2>
               <AudioButton text={selectedSentence.text} label="Baca" />
             </div>
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 lg:gap-3">
               {SENTENCES.map((s) => (
                 <button
                   key={s.text}
@@ -538,28 +538,28 @@ export const MembacaPage: React.FC = () => {
                     setSelectedSentence(s);
                     speakQuick(s.text);
                   }}
-                  className={`toy-tile min-h-[60px] px-4 py-3 flex items-center gap-3 text-left font-extrabold cursor-pointer ${
+                  className={`toy-tile min-h-[46px] lg:min-h-[60px] px-3 py-2 lg:px-4 lg:py-3 flex items-center gap-2.5 lg:gap-3 text-left text-xs sm:text-sm lg:text-base font-extrabold cursor-pointer ${
                     selectedSentence.text === s.text
                       ? 'bg-[#DBEAFE] border-[#2563EB] border-b-[#1E3A8A] text-[#1E3A8A]'
                       : 'bg-white border-[#CBD5E1] border-b-[#94A3B8] text-[#1E293B]'
                   }`}
                 >
-                  <CountableIcon kind={s.icon} size={40} />
+                  <CountableIcon kind={s.icon} size={40} className="w-7 h-7 lg:w-10 lg:h-10" />
                   <span>{s.text}</span>
                 </button>
               ))}
             </div>
-            <div className="toy-card bg-[#FFFDF7] border-[#FACC15] border-b-[#CA8A04] p-7 flex flex-col sm:flex-row items-center justify-center gap-5 text-center">
-              <CountableIcon kind={selectedSentence.icon} size={84} />
-              <p className="text-3xl sm:text-4xl font-extrabold text-[#1E293B]">{selectedSentence.text}</p>
+            <div className="toy-card bg-[#FFFDF7] border-[#FACC15] border-b-[#CA8A04] p-4 lg:p-7 flex flex-row items-center justify-center gap-3 lg:gap-5 text-left">
+              <CountableIcon kind={selectedSentence.icon} size={84} className="w-14 h-14 lg:w-[84px] lg:h-[84px]" />
+              <p className="text-xl sm:text-2xl lg:text-4xl font-extrabold text-[#1E293B]">{selectedSentence.text}</p>
             </div>
           </div>
         )}
 
         {/* 8. Cerita (6 short stories with picker) */}
         {activeTab === 'cerita' && (
-          <div className="space-y-5">
-            <div className="grid grid-cols-3 sm:grid-cols-6 gap-2" role="group" aria-label="Pilih cerita">
+          <div className="space-y-3.5 lg:space-y-5">
+            <div className="grid grid-cols-3 sm:grid-cols-6 gap-1.5 lg:gap-2" role="group" aria-label="Pilih cerita">
               {STORIES.map((st, idx) => (
                 <button
                   key={st.title}
@@ -568,31 +568,31 @@ export const MembacaPage: React.FC = () => {
                     setStoryIdx(idx);
                     setStoryFeedback('idle');
                   }}
-                  className={`toy-tile p-2 flex flex-col items-center gap-1 cursor-pointer ${
+                  className={`toy-tile p-1.5 lg:p-2 flex flex-col items-center gap-0.5 lg:gap-1 cursor-pointer ${
                     idx === storyIdx
                       ? 'bg-[#FEF08A] border-[#CA8A04] border-b-[#A16207]'
                       : 'bg-white border-[#CBD5E1] border-b-[#94A3B8]'
                   }`}
                 >
-                  <CountableIcon kind={st.icon} size={32} />
-                  <span className="text-[11px] font-extrabold text-[#1E293B] line-clamp-1">Cerita {idx + 1}</span>
+                  <CountableIcon kind={st.icon} size={32} className="w-6 h-6 lg:w-8 lg:h-8" />
+                  <span className="text-[10px] lg:text-[11px] font-extrabold text-[#1E293B] line-clamp-1">Cerita {idx + 1}</span>
                 </button>
               ))}
             </div>
 
-            <div className="flex items-center justify-between gap-3">
-              <h2 className="text-xl font-extrabold text-[#1E293B]">{currentStory.title}</h2>
+            <div className="flex items-center justify-between gap-2">
+              <h2 className="text-base sm:text-lg lg:text-xl font-extrabold text-[#1E293B]">{currentStory.title}</h2>
               <AudioButton
                 text={`${currentStory.text} Pertanyaannya: ${currentStory.question}`}
                 label="Bacakan"
               />
             </div>
-            <div className="toy-card bg-[#FFFDF7] border-[#FDE68A] border-b-[#D97706] p-6 flex flex-col sm:flex-row items-center gap-5">
-              <CountableIcon kind={currentStory.icon} size={88} />
-              <p className="text-lg sm:text-xl font-bold text-[#1E293B] leading-relaxed">{currentStory.text}</p>
+            <div className="toy-card bg-[#FFFDF7] border-[#FDE68A] border-b-[#D97706] p-4 lg:p-6 flex flex-col sm:flex-row items-center gap-3 lg:gap-5">
+              <CountableIcon kind={currentStory.icon} size={88} className="w-14 h-14 sm:w-16 sm:h-16 lg:w-[88px] lg:h-[88px]" />
+              <p className="text-sm sm:text-base lg:text-xl font-bold text-[#1E293B] leading-relaxed text-center sm:text-left">{currentStory.text}</p>
             </div>
-            <p className="text-lg font-extrabold text-[#1E293B] text-center">{currentStory.question}</p>
-            <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
+            <p className="text-sm sm:text-base lg:text-lg font-extrabold text-[#1E293B] text-center">{currentStory.question}</p>
+            <div className="grid grid-cols-3 gap-2 lg:gap-3">
               {currentStory.options.map((opt) => (
                 <button
                   key={opt}
@@ -605,16 +605,16 @@ export const MembacaPage: React.FC = () => {
                       setStoryFeedback('retry');
                     }
                   }}
-                  className="toy-btn toy-btn-white min-h-[56px] rounded-2xl text-lg font-extrabold cursor-pointer"
+                  className="toy-btn toy-btn-white min-h-[44px] lg:min-h-[56px] rounded-xl lg:rounded-2xl text-sm lg:text-lg font-extrabold cursor-pointer"
                 >
                   {opt}
                 </button>
               ))}
             </div>
             {storyFeedback === 'correct' && (
-              <div className="toy-card bg-[#DCFCE7] border-[#4ADE80] border-b-[#15803D] px-5 py-3 flex flex-wrap items-center justify-between gap-3 text-sm font-extrabold text-[#15803D]">
-                <span className="inline-flex items-center gap-2">
-                  <CheckCircle2 className="w-5 h-5" /> Hebat! Benar sekali.
+              <div className="toy-card bg-[#DCFCE7] border-[#4ADE80] border-b-[#15803D] px-4 py-2.5 lg:px-5 lg:py-3 flex flex-wrap items-center justify-between gap-2 text-xs lg:text-sm font-extrabold text-[#15803D]">
+                <span className="inline-flex items-center gap-1.5">
+                  <CheckCircle2 className="w-4 h-4 lg:w-5 lg:h-5" /> Hebat! Benar sekali.
                 </span>
                 <button
                   type="button"
@@ -622,14 +622,14 @@ export const MembacaPage: React.FC = () => {
                     setStoryIdx((i) => (i + 1) % STORIES.length);
                     setStoryFeedback('idle');
                   }}
-                  className="toy-btn toy-btn-green min-h-[40px] px-4 rounded-full text-xs cursor-pointer"
+                  className="toy-btn toy-btn-green min-h-[34px] lg:min-h-[40px] px-3.5 lg:px-4 rounded-full text-[11px] lg:text-xs cursor-pointer"
                 >
                   Cerita Berikutnya
                 </button>
               </div>
             )}
             {storyFeedback === 'retry' && (
-              <p className="flex items-center justify-center gap-2 text-sm font-extrabold text-[#C2410C]">
+              <p className="flex items-center justify-center gap-2 text-xs lg:text-sm font-extrabold text-[#C2410C]">
                 <HelpCircle className="w-4 h-4" /> Yuk coba baca pelan-pelan lagi!
               </p>
             )}
@@ -637,16 +637,16 @@ export const MembacaPage: React.FC = () => {
         )}
 
         {/* Complete Stage CTA */}
-        <div className="pt-4 border-t-2 border-[#F1F5F9] flex justify-end">
+        <div className="pt-3 lg:pt-4 border-t-2 border-[#F1F5F9] flex justify-end">
           <button
             type="button"
             onClick={() => {
               const lesson = lessons.find((l) => l.id === currentTabMeta.lessonId);
               if (lesson) markLessonCompleted(activeChild.id, lesson.id, 'membaca', lesson.title);
             }}
-            className="toy-btn toy-btn-green inline-flex items-center gap-2 min-h-[48px] px-6 rounded-full text-sm font-extrabold cursor-pointer"
+            className="toy-btn toy-btn-green inline-flex items-center gap-2 min-h-[42px] lg:min-h-[48px] px-5 lg:px-6 rounded-full text-xs lg:text-sm font-extrabold cursor-pointer"
           >
-            <CheckCircle2 className="w-5 h-5" aria-hidden="true" />
+            <CheckCircle2 className="w-4 h-4 lg:w-5 lg:h-5" aria-hidden="true" />
             <span>
               {completedIds.includes(currentTabMeta.lessonId)
                 ? 'Ulangi (+1 Bintang)'
@@ -662,29 +662,29 @@ export const MembacaPage: React.FC = () => {
           type="button"
           onClick={() => setShowCurriculum((v) => !v)}
           aria-expanded={showCurriculum}
-          className="w-full px-5 py-4 flex items-center justify-between text-left cursor-pointer"
+          className="w-full px-4 py-3 lg:px-5 lg:py-4 flex items-center justify-between text-left cursor-pointer"
         >
-          <span className="text-base font-extrabold text-[#1E293B]">
+          <span className="text-sm lg:text-base font-extrabold text-[#1E293B]">
             Daftar Materi Orang Tua ({lessons.length})
           </span>
           <ChevronDown
-            className={`w-5 h-5 text-[#64748B] transition-transform ${showCurriculum ? 'rotate-180' : ''}`}
+            className={`w-4 h-4 lg:w-5 lg:h-5 text-[#64748B] transition-transform ${showCurriculum ? 'rotate-180' : ''}`}
             aria-hidden="true"
           />
         </button>
         {showCurriculum && (
-          <div className="px-5 pb-5 grid grid-cols-1 md:grid-cols-2 gap-3 border-t border-[#F1F5F9] pt-4">
+          <div className="px-4 pb-4 lg:px-5 lg:pb-5 grid grid-cols-1 sm:grid-cols-2 gap-2.5 lg:gap-3 border-t border-[#F1F5F9] pt-3 lg:pt-4">
             {lessons.map((lesson, idx) => {
               const done = completedIds.includes(lesson.id);
               return (
-                <article key={lesson.id} className="rounded-2xl bg-[#F8FAFC] border border-[#E2E8F0] p-4 flex items-start justify-between gap-3">
+                <article key={lesson.id} className="rounded-xl lg:rounded-2xl bg-[#F8FAFC] border border-[#E2E8F0] p-3 lg:p-4 flex items-start justify-between gap-2.5">
                   <div>
-                    <p className="text-xs font-bold text-[#64748B]">
+                    <p className="text-[11px] lg:text-xs font-bold text-[#64748B]">
                       {String(idx + 1).padStart(2, '0')}. Level {lesson.level} · {lesson.stageLabel}
                     </p>
-                    <h3 className="text-sm font-extrabold text-[#1E293B] mt-0.5">{lesson.title}</h3>
+                    <h3 className="text-xs lg:text-sm font-extrabold text-[#1E293B] mt-0.5">{lesson.title}</h3>
                   </div>
-                  <span className={`text-xs font-extrabold shrink-0 ${done ? 'text-[#15803D]' : 'text-[#64748B]'}`}>
+                  <span className={`text-[11px] lg:text-xs font-extrabold shrink-0 ${done ? 'text-[#15803D]' : 'text-[#64748B]'}`}>
                     {done ? 'Selesai' : 'Belum'}
                   </span>
                 </article>

@@ -10,11 +10,11 @@ interface MascotProps {
   label?: string;
 }
 
-const SIZE_MAP: Record<MascotSize, number> = {
-  sm: 56,
-  md: 88,
-  lg: 128,
-  xl: 172,
+const SIZE_CLASSES: Record<MascotSize, string> = {
+  sm: 'w-10 h-10 lg:w-14 lg:h-14',
+  md: 'w-14 h-14 sm:w-16 sm:h-16 lg:w-[88px] lg:h-[88px]',
+  lg: 'w-20 h-20 sm:w-24 sm:h-24 lg:w-32 lg:h-32',
+  xl: 'w-24 h-24 sm:w-28 sm:h-28 lg:w-[172px] lg:h-[172px]',
 };
 
 /**
@@ -27,18 +27,14 @@ export const Mascot: React.FC<MascotProps> = ({
   className = '',
   label = 'Kiko si burung hantu, maskot CALISTUNG',
 }) => {
-  const px = SIZE_MAP[size];
-
   return (
     <svg
-      width={px}
-      height={px}
       viewBox="0 0 120 120"
       fill="none"
       xmlns="http://www.w3.org/2000/svg"
       role="img"
       aria-label={label}
-      className={`shrink-0 select-none ${className}`}
+      className={`shrink-0 select-none ${SIZE_CLASSES[size]} ${className}`}
     >
       {/* Subtle ground shadow */}
       <ellipse cx="60" cy="108" rx="34" ry="7" fill="#334155" fillOpacity="0.08" />

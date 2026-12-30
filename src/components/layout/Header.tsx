@@ -20,19 +20,19 @@ export const Header: React.FC = () => {
 
   return (
     <header className="sticky top-0 z-40 bg-[#FFFDF7]/95 backdrop-blur-sm border-b border-[#E2E8F0]">
-      <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-8">
+      <div className="mx-auto max-w-6xl px-3.5 sm:px-5 lg:px-8 h-14 lg:h-16 flex items-center justify-between gap-4 lg:gap-8">
         {/* Zone 1: Brand */}
         <BrandLogo />
 
         {/* Zone 2: 5 concise single-line nav links */}
-        <nav aria-label="Navigasi utama" className="hidden md:flex items-center gap-7">
+        <nav aria-label="Navigasi utama" className="hidden md:flex items-center gap-5 lg:gap-7">
           {NAV_LINKS.map((link) => (
             <NavLink
               key={link.to}
               to={link.to}
               end={link.end}
               className={({ isActive }) =>
-                `text-[15px] font-semibold whitespace-nowrap shrink-0 pb-0.5 transition-colors border-b-2 ${
+                `text-sm lg:text-[15px] font-semibold whitespace-nowrap shrink-0 pb-0.5 transition-colors border-b-2 ${
                   isActive
                     ? 'text-[#1D4ED8] border-[#60A5FA]'
                     : 'text-[#475569] border-transparent hover:text-[#1E293B] hover:border-[#CBD5E1]'
@@ -92,7 +92,7 @@ export const Header: React.FC = () => {
         <nav
           id="mobile-nav-panel"
           aria-label="Navigasi seluler"
-          className="md:hidden border-t border-[#E2E8F0] bg-[#FFFDF7] px-4 py-4 space-y-1"
+          className="md:hidden border-t border-[#E2E8F0] bg-[#FFFDF7] px-3.5 py-2.5 space-y-0.5"
         >
           {NAV_LINKS.map((link) => (
             <NavLink
@@ -101,7 +101,7 @@ export const Header: React.FC = () => {
               end={link.end}
               onClick={() => setMobileOpen(false)}
               className={({ isActive }) =>
-                `block min-h-[44px] px-4 py-2.5 rounded-xl text-base font-semibold transition-colors ${
+                `block min-h-[42px] px-3.5 py-2 rounded-xl text-sm font-semibold transition-colors ${
                   isActive
                     ? 'bg-[#EFF6FF] text-[#1D4ED8]'
                     : 'text-[#334155] hover:bg-[#F8FAFC]'
