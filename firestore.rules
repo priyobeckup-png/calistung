@@ -1,0 +1,531 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Global default-deny safety net
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // --- Hardened Global Helpers ---
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isVerifiedUser() {
+      return isSignedIn() && request.auth.token.email_verified == true;
+    }
+
+    function isOwner(userId) {
+      return isSignedIn() && request.auth.uid == userId;
+    }
+
+    function isAdmin() {
+      return isVerifiedUser() && (
+        exists(/databases/$(database)/documents/admins/$(request.auth.uid)) ||
+        request.auth.token.email == 'priyobeckup@gmail.com'
+      );
+    }
+
+    function isChildOwner(childId) {
+      return isVerifiedUser()
+        && exists(/databases/$(database)/documents/children/$(childId))
+        && get(/databases/$(database)/documents/children/$(childId)).data.parentId == request.auth.uid;
+    }
+
+    function isValidModuleType(val) {
+      return val is string && val in ['membaca', 'menulis', 'berhitung'];
+    }
+
+    function isValidMasteryStatus(val) {
+      return val is string && val in ['belum_mulai', 'sedang_belajar', 'perlu_ulang', 'dikuasai'];
+    }
+
+    function isBoundedStringArray(arr, maxLen) {
+      return arr is list
+        && arr.size() <= maxLen
+        && (arr.size() == 0 || (arr[0] is string && arr[0].size() >= 1 && arr[0].size() <= 64));
+    }
+
+    // --- Validation Blueprints (Anti-Update-Gap) ---
+    function isValidUserProfile(data, userId) {
+      return data.keys().hasAll(['uid', 'displayName', 'role', 'createdAt', 'updatedAt'])
+        && data.keys().hasOnly(['uid', 'displayName', 'role', 'photoURL', 'createdAt', 'updatedAt'])
+        && data.uid is string && data.uid == userId && isValidId(data.uid)
+        && data.displayName is string && data.displayName.size() >= 1 && data.displayName.size() <= 80
+        && data.role is string && data.role in ['parent', 'teacher']
+        && (!('photoURL' in data) || (data.photoURL is string && data.photoURL.size() <= 500 && (data.photoURL == '' || data.photoURL.matches('^https://.*'))))
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidUserPrivateInfo(data, userId) {
+      return data.keys().hasAll(['uid', 'email', 'consentAccepted', 'createdAt', 'updatedAt'])
+        && data.keys().hasOnly(['uid', 'email', 'consentAccepted', 'createdAt', 'updatedAt'])
+        && data.uid is string && data.uid == userId && isValidId(data.uid)
+        && data.email is string && data.email.size() >= 3 && data.email.size() <= 160
+        && data.consentAccepted is bool
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidChildProfile(data) {
+      return data.keys().hasAll([
+          'parentId', 'displayName', 'birthYear', 'avatarColor', 'avatarInitial',
+          'stars', 'streakDays', 'totalMinutes',
+          'levelMembaca', 'levelMenulis', 'levelBerhitung', 'dailyMinutesGoal',
+          'completedLessonIds', 'gamesCompletedCount', 'assessmentDone', 'activeStatus',
+          'createdAt', 'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'parentId', 'displayName', 'birthYear', 'avatarColor', 'avatarInitial',
+          'stars', 'streakDays', 'totalMinutes',
+          'levelMembaca', 'levelMenulis', 'levelBerhitung', 'dailyMinutesGoal',
+          'completedLessonIds', 'gamesCompletedCount', 'assessmentDone', 'activeStatus',
+          'createdAt', 'updatedAt'
+        ])
+        && data.parentId is string && isValidId(data.parentId)
+        && data.displayName is string && data.displayName.size() >= 1 && data.displayName.size() <= 40
+        && data.birthYear is int && data.birthYear >= 2016 && data.birthYear <= 2026
+        && data.avatarColor is string && data.avatarColor.size() == 7 && data.avatarColor.matches('^#[0-9A-Fa-f]{6}$')
+        && data.avatarInitial is string && data.avatarInitial.size() >= 1 && data.avatarInitial.size() <= 2
+        && data.stars is int && data.stars >= 0 && data.stars <= 100000
+        && data.streakDays is int && data.streakDays >= 0 && data.streakDays <= 3650
+        && data.totalMinutes is int && data.totalMinutes >= 0 && data.totalMinutes <= 1000000
+        && data.levelMembaca is int && data.levelMembaca >= 1 && data.levelMembaca <= 5
+        && data.levelMenulis is int && data.levelMenulis >= 1 && data.levelMenulis <= 5
+        && data.levelBerhitung is int && data.levelBerhitung >= 1 && data.levelBerhitung <= 5
+        && data.dailyMinutesGoal is int && data.dailyMinutesGoal >= 5 && data.dailyMinutesGoal <= 60
+        && isBoundedStringArray(data.completedLessonIds, 50)
+        && data.gamesCompletedCount is int && data.gamesCompletedCount >= 0 && data.gamesCompletedCount <= 100000
+        && data.assessmentDone is bool
+        && data.activeStatus is bool
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidProgressRecord(data, childId) {
+      return data.keys().hasAll([
+          'parentId', 'childId', 'lessonId', 'moduleType',
+          'attempts', 'correctAnswers', 'totalQuestions', 'masteryStatus', 'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'parentId', 'childId', 'lessonId', 'moduleType',
+          'attempts', 'correctAnswers', 'totalQuestions', 'masteryStatus', 'updatedAt'
+        ])
+        && data.parentId is string && isValidId(data.parentId)
+        && data.childId is string && data.childId == childId && isValidId(data.childId)
+        && data.lessonId is string && data.lessonId.size() >= 1 && data.lessonId.size() <= 64 && data.lessonId.matches('^[a-zA-Z0-9_\\-]+$')
+        && isValidModuleType(data.moduleType)
+        && data.attempts is int && data.attempts >= 0 && data.attempts <= 10000
+        && data.correctAnswers is int && data.correctAnswers >= 0 && data.correctAnswers <= 10000
+        && data.totalQuestions is int && data.totalQuestions >= 0 && data.totalQuestions <= 10000
+        && isValidMasteryStatus(data.masteryStatus)
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidQuizResult(data, childId) {
+      return data.keys().hasAll([
+          'parentId', 'childId', 'moduleType', 'levelTested', 'scorePercent',
+          'correctCount', 'totalQuestions', 'recommendedLevel', 'reason', 'createdAt'
+        ])
+        && data.keys().hasOnly([
+          'parentId', 'childId', 'moduleType', 'levelTested', 'scorePercent',
+          'correctCount', 'totalQuestions', 'recommendedLevel', 'reason', 'createdAt'
+        ])
+        && data.parentId is string && isValidId(data.parentId)
+        && data.childId is string && data.childId == childId && isValidId(data.childId)
+        && isValidModuleType(data.moduleType)
+        && data.levelTested is int && data.levelTested >= 1 && data.levelTested <= 5
+        && data.scorePercent is int && data.scorePercent >= 0 && data.scorePercent <= 100
+        && data.correctCount is int && data.correctCount >= 0 && data.correctCount <= 100
+        && data.totalQuestions is int && data.totalQuestions >= 1 && data.totalQuestions <= 100
+        && data.recommendedLevel is int && data.recommendedLevel >= 1 && data.recommendedLevel <= 5
+        && data.reason is string && data.reason.size() >= 1 && data.reason.size() <= 300
+        && data.createdAt is timestamp;
+    }
+
+    function isValidActivityLog(data, childId) {
+      return data.keys().hasAll([
+          'parentId', 'childId', 'childName', 'moduleType',
+          'activityTitle', 'resultLabel', 'minutesSpent', 'createdAt'
+        ])
+        && data.keys().hasOnly([
+          'parentId', 'childId', 'childName', 'moduleType',
+          'activityTitle', 'resultLabel', 'minutesSpent', 'createdAt'
+        ])
+        && data.parentId is string && isValidId(data.parentId)
+        && data.childId is string && data.childId == childId && isValidId(data.childId)
+        && data.childName is string && data.childName.size() >= 1 && data.childName.size() <= 40
+        && isValidModuleType(data.moduleType)
+        && data.activityTitle is string && data.activityTitle.size() >= 1 && data.activityTitle.size() <= 100
+        && data.resultLabel is string && data.resultLabel.size() >= 1 && data.resultLabel.size() <= 60
+        && data.minutesSpent is int && data.minutesSpent >= 0 && data.minutesSpent <= 240
+        && data.createdAt is timestamp;
+    }
+
+    function isValidLessonMetadata(data, lessonId) {
+      return data.keys().hasAll([
+          'id', 'title', 'description', 'moduleType', 'level', 'stageLabel',
+          'competency', 'estimatedMinutes', 'isFree', 'isPublished', 'exampleItems', 'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'id', 'title', 'description', 'moduleType', 'level', 'stageLabel',
+          'competency', 'estimatedMinutes', 'isFree', 'isPublished', 'exampleItems', 'updatedAt'
+        ])
+        && data.id is string && data.id == lessonId && data.id.size() <= 64 && data.id.matches('^[a-zA-Z0-9_\\-]+$')
+        && data.title is string && data.title.size() >= 1 && data.title.size() <= 100
+        && data.description is string && data.description.size() >= 1 && data.description.size() <= 300
+        && isValidModuleType(data.moduleType)
+        && data.level is int && data.level >= 1 && data.level <= 5
+        && data.stageLabel is string && data.stageLabel.size() >= 1 && data.stageLabel.size() <= 40
+        && data.competency is string && data.competency.size() >= 1 && data.competency.size() <= 160
+        && data.estimatedMinutes is int && data.estimatedMinutes >= 1 && data.estimatedMinutes <= 60
+        && data.isFree is bool
+        && data.isPublished is bool
+        && isBoundedStringArray(data.exampleItems, 12)
+        && data.updatedAt is timestamp;
+    }
+
+    // --- Collection Rules ---
+
+    // Admins lookup (read own marker or admin; never writable from client)
+    match /admins/{adminUid} {
+      allow get: if isValidId(adminUid) && (isOwner(adminUid) || isAdmin());
+      allow list, create, update, delete: if false;
+    }
+
+    // User Profiles (no PII fields)
+    match /users/{userId} {
+      allow get: if isValidId(userId) && (isOwner(userId) || isAdmin());
+      allow list: if isAdmin();
+      allow create: if isVerifiedUser()
+        && isValidId(userId)
+        && isOwner(userId)
+        && isValidUserProfile(incoming(), userId)
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time;
+      allow update: if isVerifiedUser()
+        && isValidId(userId)
+        && isValidUserProfile(incoming(), userId)
+        && incoming().uid == existing().uid
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && (
+          isAdmin() ||
+          (
+            isOwner(userId)
+            && incoming().role == existing().role
+            && incoming().diff(existing()).affectedKeys().hasOnly(['displayName', 'photoURL', 'updatedAt'])
+          )
+        );
+      allow delete: if isValidId(userId) && isAdmin();
+
+      // Isolated PII subcollection
+      match /private/{docId} {
+        allow get: if isValidId(userId) && isValidId(docId) && (isOwner(userId) || isAdmin());
+        allow list: if false;
+        allow create: if isVerifiedUser()
+          && isValidId(userId)
+          && isValidId(docId)
+          && docId == 'info'
+          && isOwner(userId)
+          && isValidUserPrivateInfo(incoming(), userId)
+          && incoming().email == request.auth.token.email
+          && incoming().createdAt == request.time
+          && incoming().updatedAt == request.time;
+        allow update: if isVerifiedUser()
+          && isValidId(userId)
+          && isValidId(docId)
+          && docId == 'info'
+          && isValidUserPrivateInfo(incoming(), userId)
+          && incoming().uid == existing().uid
+          && incoming().createdAt == existing().createdAt
+          && incoming().updatedAt == request.time
+          && (
+            isAdmin() ||
+            (
+              isOwner(userId)
+              && incoming().email == existing().email
+              && incoming().diff(existing()).affectedKeys().hasOnly(['consentAccepted', 'updatedAt'])
+            )
+          );
+        allow delete: if isValidId(userId) && isValidId(docId) && isAdmin();
+      }
+    }
+
+    // Child Profiles (owned by parentId)
+    match /children/{childId} {
+      allow get: if isValidId(childId) && isSignedIn() && (existing().parentId == request.auth.uid || isAdmin());
+      allow list: if isSignedIn() && (resource.data.parentId == request.auth.uid || isAdmin());
+      allow create: if isVerifiedUser()
+        && isValidId(childId)
+        && isValidChildProfile(incoming())
+        && incoming().parentId == request.auth.uid
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time;
+      allow update: if isVerifiedUser()
+        && isValidId(childId)
+        && isValidChildProfile(incoming())
+        && incoming().parentId == existing().parentId
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && (
+          isAdmin() ||
+          (
+            existing().parentId == request.auth.uid && (
+              // Action: Update basic profile info
+              incoming().diff(existing()).affectedKeys().hasOnly([
+                'displayName', 'birthYear', 'avatarColor', 'avatarInitial',
+                'dailyMinutesGoal', 'activeStatus', 'updatedAt'
+              ]) ||
+              // Action: Update adaptive learning progress & stats
+              incoming().diff(existing()).affectedKeys().hasOnly([
+                'stars', 'streakDays', 'totalMinutes',
+                'levelMembaca', 'levelMenulis', 'levelBerhitung',
+                'completedLessonIds', 'gamesCompletedCount', 'assessmentDone', 'updatedAt'
+              ])
+            )
+          )
+        );
+      allow delete: if isVerifiedUser() && isValidId(childId) && (existing().parentId == request.auth.uid || isAdmin());
+
+      // Subcollection: Lesson Progress (Master Gate via parent child document)
+      match /progress/{progressId} {
+        allow get: if isValidId(childId) && isValidId(progressId) && isSignedIn() && (existing().parentId == request.auth.uid || isAdmin());
+        allow list: if isSignedIn() && (resource.data.parentId == request.auth.uid || isAdmin());
+        allow create: if isVerifiedUser()
+          && isValidId(childId)
+          && isValidId(progressId)
+          && isValidProgressRecord(incoming(), childId)
+          && incoming().parentId == request.auth.uid
+          && incoming().updatedAt == request.time
+          && isChildOwner(childId);
+        allow update: if isVerifiedUser()
+          && isValidId(childId)
+          && isValidId(progressId)
+          && isValidProgressRecord(incoming(), childId)
+          && incoming().parentId == existing().parentId
+          && incoming().childId == existing().childId
+          && incoming().lessonId == existing().lessonId
+          && incoming().updatedAt == request.time
+          && (
+            isAdmin() ||
+            (
+              isChildOwner(childId)
+              && incoming().diff(existing()).affectedKeys().hasOnly([
+                'attempts', 'correctAnswers', 'totalQuestions', 'masteryStatus', 'updatedAt'
+              ])
+            )
+          );
+        allow delete: if isVerifiedUser() && isValidId(childId) && isValidId(progressId) && (isChildOwner(childId) || isAdmin());
+      }
+
+      // Subcollection: Immutable Quiz & Assessment Results
+      match /quizResults/{resultId} {
+        allow get: if isValidId(childId) && isValidId(resultId) && isSignedIn() && (existing().parentId == request.auth.uid || isAdmin());
+        allow list: if isSignedIn() && (resource.data.parentId == request.auth.uid || isAdmin());
+        allow create: if isVerifiedUser()
+          && isValidId(childId)
+          && isValidId(resultId)
+          && isValidQuizResult(incoming(), childId)
+          && incoming().parentId == request.auth.uid
+          && incoming().createdAt == request.time
+          && isChildOwner(childId);
+        allow update: if false;
+        allow delete: if isVerifiedUser() && isValidId(childId) && isValidId(resultId) && (isChildOwner(childId) || isAdmin());
+      }
+
+      // Subcollection: Immutable Learning Activity Logs
+      match /activityLogs/{logId} {
+        allow get: if isValidId(childId) && isValidId(logId) && isSignedIn() && (existing().parentId == request.auth.uid || isAdmin());
+        allow list: if isSignedIn() && (resource.data.parentId == request.auth.uid || isAdmin());
+        allow create: if isVerifiedUser()
+          && isValidId(childId)
+          && isValidId(logId)
+          && isValidActivityLog(incoming(), childId)
+          && incoming().parentId == request.auth.uid
+          && incoming().createdAt == request.time
+          && isChildOwner(childId);
+        allow update: if false;
+        allow delete: if isVerifiedUser() && isValidId(childId) && isValidId(logId) && (isChildOwner(childId) || isAdmin());
+      }
+    }
+
+    function isValidOrder(data) {
+      return data.keys().hasAll([
+          'userId', 'customerName', 'productTitles', 'subtotal', 'discountAmount',
+          'totalAmount', 'status', 'paymentGateway', 'mode', 'createdAt', 'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'userId', 'customerName', 'productTitles', 'subtotal', 'discountAmount',
+          'totalAmount', 'appliedCouponCode', 'status', 'paymentGateway', 'mode',
+          'createdAt', 'updatedAt'
+        ])
+        && data.userId is string && isValidId(data.userId)
+        && data.customerName is string && data.customerName.size() >= 1 && data.customerName.size() <= 80
+        && data.productTitles is list && data.productTitles.size() >= 1 && data.productTitles.size() <= 20
+        && data.productTitles[0] is string && data.productTitles[0].size() >= 1 && data.productTitles[0].size() <= 120
+        && data.subtotal is int && data.subtotal >= 0 && data.subtotal <= 50000000
+        && data.discountAmount is int && data.discountAmount >= 0 && data.discountAmount <= 50000000
+        && data.totalAmount is int && data.totalAmount >= 0 && data.totalAmount <= 50000000
+        && (!('appliedCouponCode' in data) || (data.appliedCouponCode is string && data.appliedCouponCode.size() <= 32))
+        && data.status is string && data.status in ['menunggu_pembayaran', 'lunas', 'gagal']
+        && data.paymentGateway is string && data.paymentGateway in ['midtrans', 'xendit', 'gratis']
+        && data.mode is string && data.mode in ['free', 'preview', 'live']
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidLicense(data) {
+      return data.keys().hasAll([
+          'userId', 'orderId', 'productId', 'productTitle', 'code', 'accessType', 'status', 'createdAt'
+        ])
+        && data.keys().hasOnly([
+          'userId', 'orderId', 'productId', 'productTitle', 'code', 'accessType', 'status', 'createdAt'
+        ])
+        && data.userId is string && isValidId(data.userId)
+        && data.orderId is string && isValidId(data.orderId)
+        && data.productId is string && data.productId.size() <= 64 && data.productId.matches('^[a-zA-Z0-9_\\-]+$')
+        && data.productTitle is string && data.productTitle.size() >= 1 && data.productTitle.size() <= 100
+        && data.code is string && data.code.size() >= 8 && data.code.size() <= 40 && data.code.matches('^CAL-[A-Z0-9]+-[A-F0-9]{4}-[A-F0-9]{4}$')
+        && data.accessType is string && data.accessType in ['free', 'premium']
+        && data.status is string && data.status in ['aktif', 'nonaktif']
+        && data.createdAt is timestamp;
+    }
+
+    function isValidProductMetadata(data, productId) {
+      return data.keys().hasAll(['id', 'title', 'category', 'price', 'isPublished', 'updatedAt'])
+        && data.keys().hasOnly(['id', 'title', 'category', 'price', 'isPublished', 'updatedAt'])
+        && data.id is string && data.id == productId && data.id.size() <= 64 && data.id.matches('^[a-zA-Z0-9_\\-]+$')
+        && data.title is string && data.title.size() >= 1 && data.title.size() <= 120
+        && data.category is string && data.category in ['aplikasi', 'worksheet', 'bundling', 'guru', 'gratis']
+        && data.price is int && data.price >= 0 && data.price <= 50000000
+        && data.isPublished is bool
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidCouponMetadata(data, couponId) {
+      return data.keys().hasAll(['code', 'discountPercent', 'minSubtotal', 'description', 'active', 'updatedAt'])
+        && data.keys().hasOnly(['code', 'discountPercent', 'minSubtotal', 'description', 'active', 'updatedAt'])
+        && data.code is string && data.code == couponId && data.code.size() >= 3 && data.code.size() <= 24 && data.code.matches('^[A-Z0-9_\\-]+$')
+        && data.discountPercent is int && data.discountPercent >= 1 && data.discountPercent <= 90
+        && data.minSubtotal is int && data.minSubtotal >= 0 && data.minSubtotal <= 50000000
+        && data.description is string && data.description.size() >= 1 && data.description.size() <= 180
+        && data.active is bool
+        && data.updatedAt is timestamp;
+    }
+
+    // Public Lesson Catalog (published read-only; admin writes)
+    match /lessons/{lessonId} {
+      allow get: if isValidId(lessonId) && (resource.data.isPublished == true || isAdmin());
+      allow list: if resource.data.isPublished == true || isAdmin();
+      allow create: if isAdmin()
+        && isValidId(lessonId)
+        && isValidLessonMetadata(incoming(), lessonId)
+        && incoming().updatedAt == request.time;
+      allow update: if isAdmin()
+        && isValidId(lessonId)
+        && isValidLessonMetadata(incoming(), lessonId)
+        && incoming().id == existing().id
+        && incoming().updatedAt == request.time
+        && incoming().diff(existing()).affectedKeys().hasOnly([
+          'title', 'description', 'moduleType', 'level', 'stageLabel',
+          'competency', 'estimatedMinutes', 'isFree', 'isPublished', 'exampleItems', 'updatedAt'
+        ]);
+      allow delete: if isAdmin() && isValidId(lessonId);
+    }
+
+    // Orders (strict anti-tampering: clients cannot self-mark paid orders as lunas)
+    match /orders/{orderId} {
+      allow get: if isValidId(orderId) && isSignedIn() && (existing().userId == request.auth.uid || isAdmin());
+      allow list: if isSignedIn() && (resource.data.userId == request.auth.uid || isAdmin());
+      allow create: if isVerifiedUser()
+        && isValidId(orderId)
+        && isValidOrder(incoming())
+        && incoming().userId == request.auth.uid
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time
+        && (
+          (incoming().totalAmount == 0 && incoming().paymentGateway == 'gratis' && incoming().status == 'lunas') ||
+          (incoming().totalAmount > 0 && incoming().status == 'menunggu_pembayaran')
+        );
+      allow update: if isAdmin()
+        && isValidId(orderId)
+        && isValidOrder(incoming())
+        && incoming().userId == existing().userId
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && incoming().diff(existing()).affectedKeys().hasOnly(['status', 'updatedAt']);
+      allow delete: if isAdmin() && isValidId(orderId);
+    }
+
+    // Licenses / Entitlements (clients may only create free entitlements; premium is admin/server-only)
+    match /licenses/{licenseId} {
+      allow get: if isValidId(licenseId) && isSignedIn() && (existing().userId == request.auth.uid || isAdmin());
+      allow list: if isSignedIn() && (resource.data.userId == request.auth.uid || isAdmin());
+      allow create: if isVerifiedUser()
+        && isValidId(licenseId)
+        && isValidLicense(incoming())
+        && incoming().userId == request.auth.uid
+        && incoming().createdAt == request.time
+        && (
+          isAdmin() ||
+          (incoming().accessType == 'free' && incoming().status == 'aktif')
+        );
+      allow update: if isAdmin()
+        && isValidId(licenseId)
+        && isValidLicense(incoming())
+        && incoming().userId == existing().userId
+        && incoming().createdAt == existing().createdAt
+        && incoming().diff(existing()).affectedKeys().hasOnly(['status']);
+      allow delete: if isAdmin() && isValidId(licenseId);
+    }
+
+    // Product Catalog Metadata (public read when published; admin-only writes)
+    match /products/{productId} {
+      allow get: if isValidId(productId) && (resource.data.isPublished == true || isAdmin());
+      allow list: if resource.data.isPublished == true || isAdmin();
+      allow create: if isAdmin()
+        && isValidId(productId)
+        && isValidProductMetadata(incoming(), productId)
+        && incoming().updatedAt == request.time;
+      allow update: if isAdmin()
+        && isValidId(productId)
+        && isValidProductMetadata(incoming(), productId)
+        && incoming().id == existing().id
+        && incoming().updatedAt == request.time
+        && incoming().diff(existing()).affectedKeys().hasOnly(['title', 'category', 'price', 'isPublished', 'updatedAt']);
+      allow delete: if isAdmin() && isValidId(productId);
+    }
+
+    // Discount Coupons (public read when active; admin-only writes)
+    match /coupons/{couponId} {
+      allow get: if isValidId(couponId) && (resource.data.active == true || isAdmin());
+      allow list: if resource.data.active == true || isAdmin();
+      allow create: if isAdmin()
+        && isValidId(couponId)
+        && isValidCouponMetadata(incoming(), couponId)
+        && incoming().updatedAt == request.time;
+      allow update: if isAdmin()
+        && isValidId(couponId)
+        && isValidCouponMetadata(incoming(), couponId)
+        && incoming().code == existing().code
+        && incoming().updatedAt == request.time
+        && incoming().diff(existing()).affectedKeys().hasOnly(['discountPercent', 'minSubtotal', 'description', 'active', 'updatedAt']);
+      allow delete: if isAdmin() && isValidId(couponId);
+    }
+  }
+}

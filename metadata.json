@@ -1,0 +1,6 @@
+{
+  "name": "CALISTUNG",
+  "description": "Platform pembelajaran digital interaktif membaca, menulis, dan berhitung untuk anak usia 3–7 tahun dengan pendekatan adaptif berbasis kemampuan.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

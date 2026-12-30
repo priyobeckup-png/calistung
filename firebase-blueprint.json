@@ -1,0 +1,659 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Public-safe account profile for a parent or teacher without PII fields.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "displayName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "role": {
+          "type": "string",
+          "enum": ["parent", "teacher"]
+        },
+        "photoURL": {
+          "type": "string",
+          "maxLength": 500
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["uid", "displayName", "role", "createdAt", "updatedAt"]
+    },
+    "UserPrivateInfo": {
+      "title": "UserPrivateInfo",
+      "description": "Isolated PII document storing email and parental consent state.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "email": {
+          "type": "string",
+          "format": "email",
+          "minLength": 3,
+          "maxLength": 160
+        },
+        "consentAccepted": {
+          "type": "boolean"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["uid", "email", "consentAccepted", "createdAt", "updatedAt"]
+    },
+    "AdminMarker": {
+      "title": "AdminMarker",
+      "description": "Server/Console-managed marker document granting administrator role.",
+      "type": "object",
+      "properties": {
+        "active": {
+          "type": "boolean"
+        }
+      },
+      "required": ["active"]
+    },
+    "ChildProfile": {
+      "title": "ChildProfile",
+      "description": "Child learning profile owned and supervised by a parent account.",
+      "type": "object",
+      "properties": {
+        "parentId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "displayName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 40
+        },
+        "birthYear": {
+          "type": "integer",
+          "description": "Valid range 2016 to 2026"
+        },
+        "avatarColor": {
+          "type": "string",
+          "minLength": 7,
+          "maxLength": 7,
+          "pattern": "^#[0-9A-Fa-f]{6}$"
+        },
+        "avatarInitial": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 2
+        },
+        "stars": {
+          "type": "integer"
+        },
+        "streakDays": {
+          "type": "integer"
+        },
+        "totalMinutes": {
+          "type": "integer"
+        },
+        "levelMembaca": {
+          "type": "integer"
+        },
+        "levelMenulis": {
+          "type": "integer"
+        },
+        "levelBerhitung": {
+          "type": "integer"
+        },
+        "dailyMinutesGoal": {
+          "type": "integer"
+        },
+        "completedLessonIds": {
+          "type": "array",
+          "description": "Bounded list of up to 50 completed lesson IDs."
+        },
+        "gamesCompletedCount": {
+          "type": "integer"
+        },
+        "assessmentDone": {
+          "type": "boolean"
+        },
+        "activeStatus": {
+          "type": "boolean"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "parentId",
+        "displayName",
+        "birthYear",
+        "avatarColor",
+        "avatarInitial",
+        "stars",
+        "streakDays",
+        "totalMinutes",
+        "levelMembaca",
+        "levelMenulis",
+        "levelBerhitung",
+        "dailyMinutesGoal",
+        "completedLessonIds",
+        "gamesCompletedCount",
+        "assessmentDone",
+        "activeStatus",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "ProgressRecord": {
+      "title": "ProgressRecord",
+      "description": "Per-lesson mastery record nested under a child profile.",
+      "type": "object",
+      "properties": {
+        "parentId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "childId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "lessonId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "moduleType": {
+          "type": "string",
+          "enum": ["membaca", "menulis", "berhitung"]
+        },
+        "attempts": {
+          "type": "integer"
+        },
+        "correctAnswers": {
+          "type": "integer"
+        },
+        "totalQuestions": {
+          "type": "integer"
+        },
+        "masteryStatus": {
+          "type": "string",
+          "enum": ["belum_mulai", "sedang_belajar", "perlu_ulang", "dikuasai"]
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "parentId",
+        "childId",
+        "lessonId",
+        "moduleType",
+        "attempts",
+        "correctAnswers",
+        "totalQuestions",
+        "masteryStatus",
+        "updatedAt"
+      ]
+    },
+    "QuizResult": {
+      "title": "QuizResult",
+      "description": "Immutable evaluation or initial assessment result nested under a child profile.",
+      "type": "object",
+      "properties": {
+        "parentId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "childId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "moduleType": {
+          "type": "string",
+          "enum": ["membaca", "menulis", "berhitung"]
+        },
+        "levelTested": {
+          "type": "integer"
+        },
+        "scorePercent": {
+          "type": "integer"
+        },
+        "correctCount": {
+          "type": "integer"
+        },
+        "totalQuestions": {
+          "type": "integer"
+        },
+        "recommendedLevel": {
+          "type": "integer"
+        },
+        "reason": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 300
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "parentId",
+        "childId",
+        "moduleType",
+        "levelTested",
+        "scorePercent",
+        "correctCount",
+        "totalQuestions",
+        "recommendedLevel",
+        "reason",
+        "createdAt"
+      ]
+    },
+    "ActivityLog": {
+      "title": "ActivityLog",
+      "description": "Immutable learning activity log nested under a child profile.",
+      "type": "object",
+      "properties": {
+        "parentId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "childId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "childName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 40
+        },
+        "moduleType": {
+          "type": "string",
+          "enum": ["membaca", "menulis", "berhitung"]
+        },
+        "activityTitle": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100
+        },
+        "resultLabel": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 60
+        },
+        "minutesSpent": {
+          "type": "integer"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "parentId",
+        "childId",
+        "childName",
+        "moduleType",
+        "activityTitle",
+        "resultLabel",
+        "minutesSpent",
+        "createdAt"
+      ]
+    },
+    "LessonMetadata": {
+      "title": "LessonMetadata",
+      "description": "Published learning module metadata managed only by admins.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100
+        },
+        "description": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 300
+        },
+        "moduleType": {
+          "type": "string",
+          "enum": ["membaca", "menulis", "berhitung"]
+        },
+        "level": {
+          "type": "integer"
+        },
+        "stageLabel": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 40
+        },
+        "competency": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 160
+        },
+        "estimatedMinutes": {
+          "type": "integer"
+        },
+        "isFree": {
+          "type": "boolean"
+        },
+        "isPublished": {
+          "type": "boolean"
+        },
+        "exampleItems": {
+          "type": "array",
+          "description": "Bounded list of up to 12 example items."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "id",
+        "title",
+        "description",
+        "moduleType",
+        "level",
+        "stageLabel",
+        "competency",
+        "estimatedMinutes",
+        "isFree",
+        "isPublished",
+        "exampleItems",
+        "updatedAt"
+      ]
+    },
+    "Order": {
+      "title": "Order",
+      "description": "Digital store order owned by a parent user; paid status cannot be self-marked as lunas from client.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "customerName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "productTitles": {
+          "type": "array",
+          "description": "Bounded list of up to 20 purchased product titles."
+        },
+        "subtotal": {
+          "type": "integer"
+        },
+        "discountAmount": {
+          "type": "integer"
+        },
+        "totalAmount": {
+          "type": "integer"
+        },
+        "appliedCouponCode": {
+          "type": "string",
+          "maxLength": 32
+        },
+        "status": {
+          "type": "string",
+          "enum": ["menunggu_pembayaran", "lunas", "gagal"]
+        },
+        "paymentGateway": {
+          "type": "string",
+          "enum": ["midtrans", "xendit", "gratis"]
+        },
+        "mode": {
+          "type": "string",
+          "enum": ["free", "preview", "live"]
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "userId",
+        "customerName",
+        "productTitles",
+        "subtotal",
+        "discountAmount",
+        "totalAmount",
+        "status",
+        "paymentGateway",
+        "mode",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "License": {
+      "title": "License",
+      "description": "Product license/entitlement owned by a parent user; premium licenses are admin/server-only.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "orderId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "productId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "productTitle": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100
+        },
+        "code": {
+          "type": "string",
+          "minLength": 8,
+          "maxLength": 40,
+          "pattern": "^CAL-[A-Z0-9]+-[A-F0-9]{4}-[A-F0-9]{4}$"
+        },
+        "accessType": {
+          "type": "string",
+          "enum": ["free", "premium"]
+        },
+        "status": {
+          "type": "string",
+          "enum": ["aktif", "nonaktif"]
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "userId",
+        "orderId",
+        "productId",
+        "productTitle",
+        "code",
+        "accessType",
+        "status",
+        "createdAt"
+      ]
+    },
+    "ProductMetadata": {
+      "title": "ProductMetadata",
+      "description": "Digital store product pricing and publication state managed by admins.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "category": {
+          "type": "string",
+          "enum": ["aplikasi", "worksheet", "bundling", "guru", "gratis"]
+        },
+        "price": {
+          "type": "integer"
+        },
+        "isPublished": {
+          "type": "boolean"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["id", "title", "category", "price", "isPublished", "updatedAt"]
+    },
+    "CouponMetadata": {
+      "title": "CouponMetadata",
+      "description": "Discount coupon configuration managed strictly by admins.",
+      "type": "object",
+      "properties": {
+        "code": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 24,
+          "pattern": "^[A-Z0-9_\\-]+$"
+        },
+        "discountPercent": {
+          "type": "integer"
+        },
+        "minSubtotal": {
+          "type": "integer"
+        },
+        "description": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 180
+        },
+        "active": {
+          "type": "boolean"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["code", "discountPercent", "minSubtotal", "description", "active", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Parent or teacher account profile without email PII."
+    },
+    "/users/{userId}/private/{docId}": {
+      "schema": { "$ref": "#/entities/UserPrivateInfo" },
+      "description": "Isolated PII subcollection (email and consent status) accessible only to owner or admin."
+    },
+    "/admins/{adminUid}": {
+      "schema": { "$ref": "#/entities/AdminMarker" },
+      "description": "Console-managed admin markers."
+    },
+    "/children/{childId}": {
+      "schema": { "$ref": "#/entities/ChildProfile" },
+      "description": "Child profiles strictly owned by parentId."
+    },
+    "/children/{childId}/progress/{progressId}": {
+      "schema": { "$ref": "#/entities/ProgressRecord" },
+      "description": "Per-lesson mastery records gated by parent child ownership."
+    },
+    "/children/{childId}/quizResults/{resultId}": {
+      "schema": { "$ref": "#/entities/QuizResult" },
+      "description": "Immutable quiz and initial assessment results gated by parent child ownership."
+    },
+    "/children/{childId}/activityLogs/{logId}": {
+      "schema": { "$ref": "#/entities/ActivityLog" },
+      "description": "Immutable learning activity logs gated by parent child ownership."
+    },
+    "/lessons/{lessonId}": {
+      "schema": { "$ref": "#/entities/LessonMetadata" },
+      "description": "Published learning lesson catalog (public read, admin-only write)."
+    },
+    "/orders/{orderId}": {
+      "schema": { "$ref": "#/entities/Order" },
+      "description": "Digital store orders owned by userId; paid status transitions restricted to admin/backend."
+    },
+    "/licenses/{licenseId}": {
+      "schema": { "$ref": "#/entities/License" },
+      "description": "Digital product licenses owned by userId; premium licenses restricted to admin/backend."
+    },
+    "/products/{productId}": {
+      "schema": { "$ref": "#/entities/ProductMetadata" },
+      "description": "Digital product metadata (public read when published; admin-only write)."
+    },
+    "/coupons/{couponId}": {
+      "schema": { "$ref": "#/entities/CouponMetadata" },
+      "description": "Discount coupons (public read when active; admin-only write)."
+    }
+  }
+}

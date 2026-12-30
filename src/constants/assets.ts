@@ -1,0 +1,17 @@
+export const BRAND_ASSETS = {
+  heroKiko: '/src/assets/images/hero_calistung_kiko_1798553729567.jpg',
+  moduleMembaca: '/src/assets/images/module_membaca_1798553729369.jpg',
+  moduleMenulis: '/src/assets/images/module_menulis_1798553730237.jpg',
+  moduleBerhitung: '/src/assets/images/module_berhitung_1798553730083.jpg',
+  worksheetBundle: '/src/assets/images/product_worksheet_bundle_1798553729606.jpg',
+  bgPlayroom: '/src/assets/images/bg_kids_playroom_1798560026227.jpg',
+  bgUnderwater: '/src/assets/images/bg_game_underwater_1798560026906.jpg',
+  bgSky: '/src/assets/images/bg_game_sky_1798560027328.jpg',
+  bgMeadow: '/src/assets/images/bg_game_meadow_1798560027365.jpg',
+  prodFree: '/src/assets/images/prod_free_starter_1798622750019.jpg',
+  prodBasic: '/src/assets/images/prod_basic_syllables_1798622750753.jpg',
+  prodPlus: '/src/assets/images/prod_plus_tablet_1798622750746.jpg',
+  prodPro: '/src/assets/images/prod_pro_champion_1798622750608.jpg',
+  prodGuru: '/src/assets/images/prod_guru_classroom_1798622752966.jpg',
+  prodBundling: '/src/assets/images/prod_bundling_family_1798622752608.jpg',
+} as const;
