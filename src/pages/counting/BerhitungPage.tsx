@@ -8,8 +8,9 @@ import { AudioButton } from '../../components/audio/AudioButton';
 import { AudioControlBar } from '../../components/audio/AudioControlBar';
 import { NumberPuzzleStrip } from '../../components/learning/NumberPuzzleStrip';
 import { CountableIcon, type CountableKind } from '../../components/learning/CountableIcon';
+import { ColorShapeExplorer } from '../../components/learning/ColorShapeExplorer';
 
-type MathTab = 'angka' | 'angka-lanjut' | 'banding' | 'tambah' | 'kurang' | 'cerita';
+type MathTab = 'angka' | 'angka-lanjut' | 'banding' | 'tambah' | 'kurang' | 'cerita' | 'warna' | 'bentuk';
 
 const NUMBERS_1_10: { value: number; word: string; icon: CountableKind }[] = [
   { value: 1, word: 'Satu', icon: 'apel' },
@@ -236,7 +237,7 @@ export const BerhitungPage: React.FC = () => {
 
       {/* Main Tactile Stage */}
       <section className="toy-card bg-white border-[#86EFAC] border-b-[#16A34A] p-4 sm:p-7 space-y-6">
-        <div className="grid grid-cols-3 sm:grid-cols-6 gap-2" role="tablist" aria-label="Pilih topik berhitung">
+        <div className="grid grid-cols-4 sm:grid-cols-8 gap-2" role="tablist" aria-label="Pilih topik berhitung">
           {[
             { key: 'angka', label: '1–10' },
             { key: 'angka-lanjut', label: '11–20' },
@@ -244,6 +245,8 @@ export const BerhitungPage: React.FC = () => {
             { key: 'tambah', label: 'Tambah' },
             { key: 'kurang', label: 'Kurang' },
             { key: 'cerita', label: 'Cerita' },
+            { key: 'warna', label: 'Warna' },
+            { key: 'bentuk', label: 'Bentuk' },
           ].map((t) => {
             const active = tab === t.key;
             return (
@@ -253,7 +256,7 @@ export const BerhitungPage: React.FC = () => {
                 role="tab"
                 aria-selected={active}
                 onClick={() => switchTab(t.key as MathTab)}
-                className={`toy-btn min-h-[46px] px-2.5 rounded-2xl text-sm font-extrabold cursor-pointer whitespace-nowrap ${
+                className={`toy-btn min-h-[46px] px-1.5 sm:px-2.5 rounded-2xl text-xs sm:text-sm font-extrabold cursor-pointer whitespace-nowrap ${
                   active
                     ? 'toy-btn-green'
                     : 'bg-[#F0FDF4] border-[#86EFAC] border-b-[#22C55E] text-[#15803D]'
@@ -629,6 +632,22 @@ export const BerhitungPage: React.FC = () => {
             </div>
           );
         })()}
+
+        {/* 6. Warna & 7. Bentuk Dasar */}
+        {(tab === 'warna' || tab === 'bentuk') && (
+          <ColorShapeExplorer
+            mode={tab}
+            onSpeak={speakQuick}
+            onComplete={(title) =>
+              markLessonCompleted(
+                activeChild.id,
+                tab === 'warna' ? 'count-2' : 'count-4',
+                'berhitung',
+                title
+              )
+            }
+          />
+        )}
 
         {feedback === 'correct' && (
           <div role="status" className="toy-card bg-[#DCFCE7] border-[#4ADE80] border-b-[#15803D] px-5 py-3 flex items-center justify-center gap-2 text-base font-extrabold text-[#15803D]">
